@@ -16,7 +16,6 @@ object Form6: TForm6
   OldCreateOrder = False
   Position = poMainFormCenter
   PrintScale = poNone
-  Scaled = False
   OnHide = FormHide
   DesignSize = (
     528

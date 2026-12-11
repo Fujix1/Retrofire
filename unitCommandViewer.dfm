@@ -50,11 +50,11 @@ object frmCommand: TfrmCommand
     0000F0010000E0010000E0000000C00000008000000000000000000000000000
     0000000000000000000080000000E0000000E0010000E0070000E03F0000}
   Position = poDefault
-  Scaled = False
   ScreenSnap = True
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnMouseWheel = FormMouseWheel
+  PixelsPerInch = 96
   TextHeight = 17
   object Panel1: TPanel
     Left = 0

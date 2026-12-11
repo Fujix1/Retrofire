@@ -437,7 +437,7 @@ end;
 
 procedure TfrmSoftwareList.FormResize(Sender: TObject);
 begin
-  StatusBar1.Panels[1].Width := frmSoftwareList.ClientWidth - 200;
+  StatusBar1.Panels[1].Width := ClientWidth - ScaleValue(200);
 end;
 
 

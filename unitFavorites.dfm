@@ -53,7 +53,6 @@ object frmFavorites: TfrmFavorites
     00008001000000000000C0030000FC3F0000FC3F0000FE7F0000FE7F0000}
   OldCreateOrder = False
   Position = poOwnerFormCenter
-  Scaled = False
   OnShow = FormShow
   DesignSize = (
     641

@@ -5,7 +5,7 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, Buttons, ExtCtrls, ComCtrls, ImgList, common,
-  System.ImageList;
+  System.ImageList, DpiImages;
 
 type
   TForm3 = class(TForm)
@@ -28,6 +28,10 @@ type
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 
   private
+    FDpiImages: TDpiImages;
+  protected
+    procedure Loaded; override;
+    procedure DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer); override;
     { Private êÈåæ }
   public
     { Public êÈåæ }
@@ -39,6 +43,25 @@ var
 implementation
 
 {$R *.dfm}
+
+procedure TForm3.Loaded;
+begin
+  inherited;
+  if csDesigning in ComponentState then
+    Exit;
+  FDpiImages := TDpiImages.Create(Self);
+  FDpiImages.AddList(ImageList1);
+  FDpiImages.AddGlyph(btnUp.Glyph);
+  FDpiImages.AddGlyph(btnDown.Glyph);
+  FDpiImages.ScaleForPPI(CurrentPPI);
+end;
+
+procedure TForm3.DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer);
+begin
+  inherited;
+  if Assigned(FDpiImages) then
+    FDpiImages.ScaleForPPI(NewDPI);
+end;
 
 // çÌèú
 procedure TForm3.btnDeleteClick(Sender: TObject);

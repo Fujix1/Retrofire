@@ -8,6 +8,7 @@ uses
   SysUtils,
   Messages,
   Common in 'Common.pas',
+  DpiImages in 'DpiImages.pas',
   Unit1 in 'Unit1.pas' {Form1},
   Unit2 in 'Unit2.pas' {Form2},
   unitSetting in 'unitSetting.pas' {frmSetting},

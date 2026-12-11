@@ -14,7 +14,6 @@ object Form2: TForm2
   Font.Style = []
   OldCreateOrder = False
   Position = poOwnerFormCenter
-  Scaled = False
   OnShow = FormShow
   DesignSize = (
     721

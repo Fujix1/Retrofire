@@ -6,7 +6,7 @@ uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ComCtrls, Vcl.StdCtrls, Vcl.ExtCtrls,
   System.Actions, Vcl.ActnList, System.ImageList, Vcl.ImgList, Vcl.Menus,
-   Vcl.ActnPopup, Vcl.PlatformDefaultStyleActnCtrls;
+   Vcl.ActnPopup, Vcl.PlatformDefaultStyleActnCtrls, DpiImages;
 
 type
   TfrmFavorites = class(TForm)
@@ -56,7 +56,12 @@ type
 //        isParent: boolean;    // 親セットか
     end;
 
+    var FDpiImages: TDpiImages;
     procedure strToTreeView( strInput: TStringList );
+
+  protected
+    procedure Loaded; override;
+    procedure DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer); override;
 
   public
     { Public 宣言 }
@@ -70,6 +75,23 @@ implementation
 uses Common;
 
 {$R *.dfm}
+
+procedure TfrmFavorites.Loaded;
+begin
+  inherited;
+  if csDesigning in ComponentState then
+    Exit;
+  FDpiImages := TDpiImages.Create(Self);
+  FDpiImages.AddList(ImageList1);
+  FDpiImages.ScaleForPPI(CurrentPPI);
+end;
+
+procedure TfrmFavorites.DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer);
+begin
+  inherited;
+  if Assigned(FDpiImages) then
+    FDpiImages.ScaleForPPI(NewDPI);
+end;
 
 procedure TfrmFavorites.strToTreeView( strInput: TStringList );
 var i : Integer;

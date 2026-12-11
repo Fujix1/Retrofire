@@ -13,7 +13,6 @@ object frmSetting: TfrmSetting
   Font.Style = []
   OldCreateOrder = False
   Position = poOwnerFormCenter
-  Scaled = False
   OnClose = FormClose
   OnShow = FormShow
   DesignSize = (
@@ -56,7 +55,6 @@ object frmSetting: TfrmSetting
     Height = 470
     ActivePage = TabSheet1
     Anchors = [akLeft, akTop, akRight, akBottom]
-    Images = Form1.ImageList2
     TabOrder = 0
     ExplicitWidth = 575
     ExplicitHeight = 435

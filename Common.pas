@@ -425,7 +425,7 @@ function isGamblingDriver(driver: string): boolean;
 
 implementation
 
-uses Unit1, unitCommandViewer, unitSoftwareList;
+uses Unit1, unitCommandViewer, unitSoftwareList, DpiImages;
 
 //------------------------------------------------------------------------------
 // ギャンブルゲームのドライバか
@@ -1796,8 +1796,8 @@ begin
   // ウィンドウの状態
   sltIni.Add('window_x '+InttoStr(Form1.Left));
   sltIni.Add('window_y '+InttoStr(Form1.Top));
-  sltIni.Add('window_width '+InttoStr(Form1.Width));
-  sltIni.Add('window_height '+InttoStr(Form1.Height));
+  sltIni.Add('window_width '+InttoStr(MulDiv(Form1.Width, DesignPPI, Form1.CurrentPPI)));
+  sltIni.Add('window_height '+InttoStr(MulDiv(Form1.Height, DesignPPI, Form1.CurrentPPI)));
   Case Form1.WindowState of
     wsMinimized: St:='0';
     wsNormal   : St:='1';
@@ -1808,7 +1808,7 @@ begin
   // 編集パネルの状態
   sltIni.Add('edit_visible '+BooltoStr(Form1.Panel7.Visible));
   // 編集パネルの高さ
-  sltIni.Add('edit_hight '+InttoStr(Form1.Panel7.Height));
+  sltIni.Add('edit_hight '+InttoStr(MulDiv(Form1.Panel7.Height, DesignPPI, Form1.CurrentPPI)));
 
   // 親の情報パネル
   St:=BooltoStr(Form1.Panel3.Visible);
@@ -1822,7 +1822,7 @@ begin
   sltIni.Add('search_bar '+St);
 
   // 検索バー幅
-  St:=InttoStr(Form1.Panel13.Width);
+  St:=InttoStr(MulDiv(Form1.Panel13.Width, DesignPPI, Form1.CurrentPPI));
   sltIni.Add('search_bar_width '+St);
 
   // メカニカル隠す
@@ -1860,10 +1860,10 @@ begin
   sltIni.Add('shot_filter '+InttoStr(CurrentFilter));
 
   // ショット部分の幅
-  sltIni.Add('subpane_width '+InttoStr(Form1.Panel3.Width));
+  sltIni.Add('subpane_width '+InttoStr(MulDiv(Form1.Panel3.Width, DesignPPI, Form1.CurrentPPI)));
 
   // ショット部分の高さ
-  sltIni.Add('shot_height '+InttoStr(Form1.Panel15.Height));
+  sltIni.Add('shot_height '+InttoStr(MulDiv(Form1.Panel15.Height, DesignPPI, Form1.CurrentPPI)));
 
 
   // 英語名
@@ -1905,11 +1905,13 @@ begin
 
   /// メインリスト
   // カラム幅
-  St:=Inttostr(ListView_GetColumnWidth(Form1.ListView1.Handle,0));
+  St:=InttoStr(MulDiv(ListView_GetColumnWidth(Form1.ListView1.Handle, 0),
+      DesignPPI, Form1.ListView1.CurrentPPI));
 
   for i:=1 to Form1.ListView1.Columns.Count-1 do
   begin
-    St:=St+','+Inttostr(ListView_GetColumnWidth(Form1.ListView1.Handle,i));
+    St:=St+','+InttoStr(MulDiv(ListView_GetColumnWidth(Form1.ListView1.Handle, i),
+      DesignPPI, Form1.ListView1.CurrentPPI));
   end;
   sltIni.Add('column_widths '+St);
 
@@ -1931,11 +1933,13 @@ begin
 
   /// サブリスト
   // カラム幅
-  St:=Inttostr(ListView_GetColumnWidth(Form1.ListView2.Handle,0));
+  St:=InttoStr(MulDiv(ListView_GetColumnWidth(Form1.ListView2.Handle, 0),
+      DesignPPI, Form1.ListView2.CurrentPPI));
 
   for i:=1 to Form1.ListView2.Columns.Count-1 do
   begin
-    St:=St+','+Inttostr(ListView_GetColumnWidth(Form1.ListView2.Handle,i));
+    St:=St+','+InttoStr(MulDiv(ListView_GetColumnWidth(Form1.ListView2.Handle, i),
+      DesignPPI, Form1.ListView2.CurrentPPI));
   end;
   sltIni.Add('sl_column_widths '+St);
 
@@ -1981,8 +1985,8 @@ begin
   // ウインドウ幅高位置
   sltIni.Add('cv_top '+ InttoStr(frmCommand.Top));
   sltIni.Add('cv_left '+ InttoStr(frmCommand.Left));
-  sltIni.Add('cv_width '+ InttoStr(frmCommand.Width));
-  sltIni.Add('cv_height '+ InttoStr(frmCommand.Height));
+  sltIni.Add('cv_width '+ InttoStr(MulDiv(frmCommand.Width, DesignPPI, frmCommand.CurrentPPI)));
+  sltIni.Add('cv_height '+ InttoStr(MulDiv(frmCommand.Height, DesignPPI, frmCommand.CurrentPPI)));
 
   // オプション
   sltIni.Add('cv_p2 '+ BooltoStr( frmCommand.chkP2.Checked  ));
@@ -2006,17 +2010,19 @@ begin
   // ウインドウ幅高位置
   sltIni.Add('sw_top '+ InttoStr(frmSoftwareList.Top));
   sltIni.Add('sw_left '+ InttoStr(frmSoftwareList.Left));
-  sltIni.Add('sw_width '+ InttoStr(frmSoftwareList.Width));
-  sltIni.Add('sw_height '+ InttoStr(frmSoftwareList.Height));
+  sltIni.Add('sw_width '+ InttoStr(MulDiv(frmSoftwareList.Width, DesignPPI, frmSoftwareList.CurrentPPI)));
+  sltIni.Add('sw_height '+ InttoStr(MulDiv(frmSoftwareList.Height, DesignPPI, frmSoftwareList.CurrentPPI)));
 
   sltIni.Add('sw_alwaysontop '+ BooltoStr( frmSoftwareList.chkAlwaysOnTop.Checked ));
 
   // カラム
-  St:=Inttostr(ListView_GetColumnWidth(frmSoftwareList.ListView1.Handle,0));
+  St:=InttoStr(MulDiv(ListView_GetColumnWidth(frmSoftwareList.ListView1.Handle, 0),
+      DesignPPI, frmSoftwareList.ListView1.CurrentPPI));
 
   for i:=1 to frmSoftwareList.ListView1.Columns.Count-1 do
   begin
-    St:=St+','+Inttostr(ListView_GetColumnWidth(frmSoftwareList.ListView1.Handle,i));
+    St:=St+','+InttoStr(MulDiv(ListView_GetColumnWidth(frmSoftwareList.ListView1.Handle, i),
+      DesignPPI, frmSoftwareList.ListView1.CurrentPPI));
   end;
   sltIni.Add('sw_column_widths '+St);
 
@@ -2324,13 +2330,13 @@ begin
     else
     if AnsiStartsStr( 'subpane_width', St ) then
     begin
-      Form1.Panel3.Width:= strtoint(Copy(St,pos(' ',St)+1,Length(St)));
+      Form1.Panel3.Width := Form1.ScaleValue(strtoint(Copy(St,pos(' ',St)+1,Length(St))));
     end
     // ショット部分の高さ
     else
     if AnsiStartsStr( 'shot_height', St ) then
     begin
-      Form1.Panel15.Height:= strtoint(Copy(St,pos(' ',St)+1,Length(St)));
+      Form1.Panel15.Height := Form1.ScaleValue(strtoint(Copy(St,pos(' ',St)+1,Length(St))));
     end
     else
     // 英語名
@@ -2457,12 +2463,12 @@ begin
     else
     if AnsiStartsStr( 'window_width ', St ) then
     begin
-      Form1.Width:=StrToInt(Copy(St,pos(' ',St),Length(St)));
+      Form1.Width := Form1.ScaleValue(StrToInt(Copy(St,pos(' ',St),Length(St))));
     end
     else
     if AnsiStartsStr( 'window_height ', St ) then
     begin
-      Form1.Height:=StrToInt(Copy(St,pos(' ',St),Length(St)));
+      Form1.Height := Form1.ScaleValue(StrToInt(Copy(St,pos(' ',St),Length(St))));
     end
     else
     if AnsiStartsStr( 'window_state ', St ) then
@@ -2492,7 +2498,7 @@ begin
     if AnsiStartsStr( 'edit_hight ', St ) then
     begin
       St:=Copy(St,pos(' ',St)+1,Length(St));
-      Form1.Panel7.Height:=StrtoInt(St);
+      Form1.Panel7.Height := Form1.ScaleValue(StrtoInt(St));
     end
     else
     // 親情報パネルの状態
@@ -2568,7 +2574,7 @@ begin
       St:=Copy(St,pos(' ',St)+1,Length(St));
       i:=StrtoInt(St);
       if i > 0 then
-        Form1.Panel13.Width:=StrtoInt(St);
+        Form1.Panel13.Width := Form1.ScaleValue(StrtoInt(St));
     end
     else
     // ジョイスティック
@@ -2631,7 +2637,8 @@ begin
       CsvSeparate(St,StrList);
       for i:=0 to StrList.Count-1 do
       begin
-        ListView_SetColumnWidth(Form1.ListView1.Handle,i,StrtoInt(StrList[i]));
+        ListView_SetColumnWidth(Form1.ListView1.Handle, i,
+          Form1.ListView1.ScaleValue(StrToInt(StrList[i])));
       end;
       StrList.Free;
     end
@@ -2666,7 +2673,8 @@ begin
       CsvSeparate(St,StrList);
       for i:=0 to StrList.Count-1 do
       begin
-        ListView_SetColumnWidth(Form1.ListView2.Handle,i,StrtoInt(StrList[i]));
+        ListView_SetColumnWidth(Form1.ListView2.Handle, i,
+          Form1.ListView2.ScaleValue(StrToInt(StrList[i])));
       end;
       StrList.Free;
     end
@@ -2844,7 +2852,8 @@ begin
       CsvSeparate(St,StrList);
       for i:=0 to StrList.Count-1 do
       begin
-        ListView_SetColumnWidth(frmSoftwareList.ListView1.Handle,i,StrtoInt(StrList[i]));
+        ListView_SetColumnWidth(frmSoftwareList.ListView1.Handle, i,
+          frmSoftwareList.ListView1.ScaleValue(StrToInt(StrList[i])));
       end;
       StrList.Free;
     end

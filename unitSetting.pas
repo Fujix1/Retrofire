@@ -5,7 +5,7 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, Buttons, Common, Grids, ValEdit, ComCtrls,
-  Filectrl, System.Types, unitCommandViewer;
+  Filectrl, System.Types, unitCommandViewer, DpiImages;
 
 type
   TfrmSetting = class(TForm)
@@ -78,6 +78,7 @@ type
   private
     { Private 宣言 }
 
+    FDpiImages: TDpiImages;
     MameExeTemp : TList; // 一時用
     Updating : boolean;  // 外部から更新中
 
@@ -103,6 +104,10 @@ type
     procedure ListBoxSelect;
     procedure CheckUDButtons;
 
+  protected
+    procedure Loaded; override;
+    procedure DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer); override;
+
   public
     { Public 宣言 }
   end;
@@ -117,6 +122,30 @@ uses Unit1;
 
 
 {$R *.dfm}
+
+procedure TfrmSetting.Loaded;
+var
+  TabImages: TImageList;
+begin
+  inherited;
+  if csDesigning in ComponentState then
+    Exit;
+  FDpiImages := TDpiImages.Create(Self);
+  TabImages := TImageList.Create(Self);
+  TabImages.Assign(Form1.StatusImages);
+  FDpiImages.AddList(TabImages);
+  FDpiImages.AddGlyph(BitBtn2.Glyph);
+  FDpiImages.AddGlyph(BitBtn3.Glyph);
+  FDpiImages.ScaleForPPI(CurrentPPI);
+  PageControl1.Images := TabImages;
+end;
+
+procedure TfrmSetting.DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer);
+begin
+  inherited;
+  if Assigned(FDpiImages) then
+    FDpiImages.ScaleForPPI(NewDPI);
+end;
 
 procedure TfrmSetting.ToggleEditor(Flag: boolean);
 begin

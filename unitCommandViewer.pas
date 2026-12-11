@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.StdCtrls, PngImage, strutils;
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.StdCtrls, PngImage, strutils, System.Math;
 
 
   const LINEHEIGHT = 18; // 一行の高さ
@@ -65,6 +65,10 @@ type
     procedure TextOut( pBitmap: TBitMap ; pText: string; P2:boolean );
 
     procedure SetCommand( pCommandText: string );
+    procedure RenderCommand(ResizeWindow: Boolean);
+
+  protected
+    procedure DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer); override;
 
   public
     { Public 宣言 }
@@ -285,7 +289,6 @@ end;
   var
       n: integer;
       srcRect: TRect;
-      scale: Double;
   begin
 
     n:=-1;
@@ -536,8 +539,6 @@ end;
 
     }
 
-    scale := GetDeviceCaps(canvas.Handle, LOGPIXELSX) / 96.0;
-
     if n<>-1 then
     begin
       // バックグラウンドを確実に塗りつぶす（透け防止）
@@ -547,10 +548,10 @@ end;
       // ソースrectは固定サイズ
       srcRect := Rect(n * 14, 0, n * 14 + 14, 14);
 
-      // StretchBltでdestRectのサイズに拡大コピー（HALFTONEでぼやけ軽減）
+      // StretchBltでdestRectのサイズに拡大コピー（最近傍補間）
       SetStretchBltMode(dest.Handle, COLORONCOLOR);
       StretchBlt(
-        dest.Handle, destRect.Left, destRect.Top, round(destRect.Width * scale), round(destRect.Height * scale),
+        dest.Handle, destRect.Left, destRect.Top, destRect.Width, destRect.Height,
         iconBitmap.Canvas.Handle, srcRect.Left, srcRect.Top, srcRect.Width, srcRect.Height,
         SRCCOPY
       );
@@ -574,7 +575,6 @@ end;
   var
       n: integer;
       srcRect: TRect;
-      scale: Double;
 
   begin
 
@@ -661,8 +661,6 @@ end;
     else if st='^[' then n:=143
     ;
 
-    scale := GetDeviceCaps(canvas.Handle, LOGPIXELSX) / 96.0;
-
     if n<>-1 then
     begin
       // バックグラウンドを確実に塗りつぶす（透け防止）
@@ -672,10 +670,10 @@ end;
       // ソースrectは固定サイズ
       srcRect := Rect(n * 14, 0, n * 14 + 14, 14);
 
-      // StretchBltでdestRectのサイズに拡大コピー（HALFTONEでぼやけ軽減）
+      // StretchBltでdestRectのサイズに拡大コピー（最近傍補間）
       SetStretchBltMode(dest.Handle, COLORONCOLOR);
       StretchBlt(
-        dest.Handle, destRect.Left, destRect.Top, round(destRect.Width * scale), round(destRect.Height * scale),
+        dest.Handle, destRect.Left, destRect.Top, destRect.Width, destRect.Height,
         iconBitmap.Canvas.Handle, srcRect.Left, srcRect.Top, srcRect.Width, srcRect.Height,
         SRCCOPY
       );
@@ -717,7 +715,8 @@ end;
     pBitmap.Canvas.TryLock;
 
     pBitmap.Canvas.Font.Name:= 'ＭＳ ゴシック';
-    pBitmap.Canvas.Font.Size:= FONTSIZE;
+    pBitmap.Canvas.Font.PixelsPerInch := CurrentPPI;
+    pBitmap.Canvas.Font.Size := FONTSIZE;
     pBitmap.Canvas.Brush.Style := bsClear;
     pBitmap.Canvas.Brush.Color := $004D2A01;
     pBitmap.Canvas.Font.Color := $00FFFFFF;
@@ -732,12 +731,13 @@ end;
     oSL := explode( #13#10, pText);
 
     // 文字描画領域RECT
+    rct := Rect(0, 0, 0, 0);
     DrawText( pBitmap.Canvas.Handle, PChar(pText), Length(pText), rct,
     DT_CALCRECT or DT_EXPANDTABS or DT_NOPREFIX or DT_TOP or DT_EXTERNALLEADING );
 
     pBitmap.Width := rct.Width;
 //    myBitmap.Height := rct.Height;  // 行間を広げるのでこの値は使わない
-    pBitmap.Height := oSL.Count*LINEHEIGHT; // 行数×行高
+    pBitmap.Height := oSL.Count * ScaleValue(LINEHEIGHT); // 行数×行高
 
 
 
@@ -771,7 +771,7 @@ end;
           begin
             bytes := Length( AnsiString( Copy( oSL.Strings[i], p, idx-1 )));
             penX := FONTWIDTH*bytes;
-            rct := Rect( penX, penY, penX+14, penY+14 );
+            rct := Rect( penX, penY, penX + ScaleValue(14), penY + ScaleValue(14) );
 
             if DrawButton( pBitmap.Canvas, iconBitmap, rct, key, P2 ) then
             begin
@@ -808,7 +808,7 @@ end;
             bytes := Length( AnsiString( Copy( oSL.Strings[i], p, idx-1 )));
             penX := FONTWIDTH*bytes;
 
-            rct := Rect( penX, penY, penX+14, penY+14 );
+            rct := Rect( penX, penY, penX + ScaleValue(14), penY + ScaleValue(14) );
             if DrawButton2( pBitmap.Canvas, iconBitmap, rct, key, P2 ) then
             begin
               // ボタンの置き換えがされたら
@@ -833,7 +833,7 @@ end;
       // 改行
       if i<oSL.Count then
       begin
-        pBitmap.Canvas.MoveTo( 0, pBitmap.Canvas.PenPos.Y + LINEHEIGHT );
+        pBitmap.Canvas.MoveTo( 0, pBitmap.Canvas.PenPos.Y + ScaleValue(LINEHEIGHT) );
       end;
     end;
 
@@ -1158,9 +1158,9 @@ begin
   if FindVCLWindow(MousePos) = ScrollBox1 then begin
     Handled := True;
     if WheelDelta > 0 then
-      ScrollBox1.VertScrollBar.Position := ScrollBox1.VertScrollBar.Position - LINEHEIGHT*2
+      ScrollBox1.VertScrollBar.Position := ScrollBox1.VertScrollBar.Position - ScaleValue(LINEHEIGHT * 2)
     else
-      ScrollBox1.VertScrollBar.Position := ScrollBox1.VertScrollBar.Position + LINEHEIGHT*2;
+      ScrollBox1.VertScrollBar.Position := ScrollBox1.VertScrollBar.Position + ScaleValue(LINEHEIGHT * 2);
   end;
 end;
 
@@ -1184,66 +1184,56 @@ end;
 
 
 procedure TfrmCommand.cmbCommandTypeChange(Sender: TObject);
-var
-  buffer: TBitmap;
-
 begin
-
-  if cmbCommandType.Items.Count=0 then exit;
-
-  buffer := TBitmap.Create;
-
-  TextOut( buffer, commands.Strings[ cmbCommandType.ItemIndex ], chkP2.Checked );
-
-  Image1.Width:=buffer.Width;
-  Image1.Height:=buffer.Height;
-  Image1.Picture.Bitmap.Assign(buffer);
-
-  // スクロール位置リセット抑制あるか
-  if partialUpdate then
-  begin
-    partialUpdate:=false;
-  end
-  else
-  begin
-    ScrollBox1.VertScrollBar.Position:=0;
-  end;
-
-  // 自動リサイズ
-  if chkAutoResize.Checked then
-  begin
-
-    // 右端か？
-    if frmCommand.Width+frmCommand.Left = Screen.Width then
-    begin
-
-      if Image1.Width > 1000 then
-        frmCommand.Width:=1000+GetSystemMetrics(SM_CXHSCROLL)+GetSystemMetrics(SM_CXSIZEFRAME)*2+4
-      else
-        frmCommand.Width:=Image1.Width+GetSystemMetrics(SM_CXHSCROLL)+GetSystemMetrics(SM_CXSIZEFRAME)*2+4;
-
-      frmCommand.Left := Screen.Width-frmCommand.Width;
-
-    end
-    else
-    begin
-      if Image1.Width > 1000 then
-        frmCommand.Width:=1000++GetSystemMetrics(SM_CXHSCROLL)+GetSystemMetrics(SM_CXSIZEFRAME)*2+4
-      else
-        frmCommand.Width:=Image1.Width+GetSystemMetrics(SM_CXHSCROLL)+GetSystemMetrics(SM_CXSIZEFRAME)*2+4;
-
-      if frmCommand.Left+frmCommand.Width > Screen.Width then
-        frmCommand.Left := Screen.Width-frmCommand.Width;
-    end;
-
-
-  end;
-
-
-  buffer.Free;
-
+  RenderCommand(True);
 end;
 
+procedure TfrmCommand.DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer);
+begin
+  inherited;
+  if Assigned(commands) and (cmbCommandType.ItemIndex >= 0) then
+  begin
+    partialUpdate := True;
+    RenderCommand(False);
+  end;
+end;
+
+procedure TfrmCommand.RenderCommand(ResizeWindow: Boolean);
+var
+  Buffer: TBitmap;
+  WorkArea: TRect;
+  NewWidth: Integer;
+  AtRightEdge: Boolean;
+begin
+  if (commands = nil) or (cmbCommandType.ItemIndex < 0) or
+     (cmbCommandType.ItemIndex >= commands.Count) then
+    Exit;
+
+  Buffer := TBitmap.Create;
+  try
+    TextOut(Buffer, commands[cmbCommandType.ItemIndex], chkP2.Checked);
+    Image1.SetBounds(Image1.Left, Image1.Top, Buffer.Width, Buffer.Height);
+    Image1.Picture.Bitmap.Assign(Buffer);
+  finally
+    Buffer.Free;
+  end;
+
+  if not partialUpdate then
+    ScrollBox1.VertScrollBar.Position := 0;
+  partialUpdate := False;
+
+  if ResizeWindow and chkAutoResize.Checked then
+  begin
+    WorkArea := Monitor.WorkareaRect;
+    AtRightEdge := Left + Width = WorkArea.Right;
+    NewWidth := Min(Image1.Width, ScaleValue(1000)) +
+      GetSystemMetrics(SM_CXHSCROLL) + GetSystemMetrics(SM_CXSIZEFRAME) * 2 +
+      ScaleValue(4);
+    Width := Min(NewWidth, WorkArea.Width);
+    if AtRightEdge or (Left + Width > WorkArea.Right) then
+      Left := WorkArea.Right - Width;
+  end;
+end;
 
 
 // -----------------------------------------------------------------------------

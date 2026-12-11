@@ -54,7 +54,6 @@ object Form3: TForm3
   KeyPreview = True
   OldCreateOrder = False
   Position = poMainFormCenter
-  Scaled = False
   ScreenSnap = True
   OnKeyDown = FormKeyDown
   OnShow = FormShow

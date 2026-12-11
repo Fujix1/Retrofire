@@ -14,7 +14,6 @@ object frmHttp: TfrmHttp
   Font.Style = []
   OldCreateOrder = False
   Position = poOwnerFormCenter
-  Scaled = False
   OnClose = FormClose
   OnShow = FormShow
   DesignSize = (

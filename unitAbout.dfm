@@ -13,10 +13,10 @@ object Form5: TForm5
   Font.Name = 'Tahoma'
   Font.Style = []
   Position = poDefault
-  Scaled = False
   OnCreate = FormCreate
   OnMouseUp = FormMouseUp
   OnShow = FormShow
+  PixelsPerInch = 96
   TextHeight = 14
   object Label4: TLabel
     Left = 46

@@ -11,7 +11,7 @@ uses
   ActnPopup, PlatformDefaultStyleActnCtrls, CategoryButtons, ButtonGroup, Tabs,
   DockTabSet, Unit3, unitScreenShotCleaner, unitCommandViewer,  System.Actions,
   comobj, Vcl.XPMan, System.ImageList, unitFavorites, Vcl.StdStyleActnCtrls,
-  System.IOUtils, unitHttp, DWMAPI;
+  System.IOUtils, unitHttp, DWMAPI, DpiImages;
 
 const
   WM_SHOWED = WM_USER + 1;
@@ -463,6 +463,8 @@ type
   private
     { Private 宣言 }
 
+    FDpiImages: TDpiImages;
+    FStatusImages: TImageList;
     EngExecuteFlag: Boolean;    // 英語→日本語変更時の終了チェック
     SB_HintText:  String;       // ステータスバーのヒント
 //    JoyStick:     TJoyInfo;     // ジョイスティックの情報用
@@ -488,6 +490,8 @@ type
     procedure SubClassProc(var msg: TMessage); // 置き換えメッセージ処理関数
 
     procedure UpdateStatus;
+    procedure UpdateDpiImages;
+    procedure SetInfoPanelGlyph(Index: Integer);
     procedure UpdateEditPanel(const idx: integer);
     procedure ToggleEditPanel(const Flag: boolean);
     procedure ShowGameInfo(const idx: integer);
@@ -509,7 +513,11 @@ type
     procedure WMMoving(var MSG: Tmessage); message WM_Moving;
     procedure WMMove(var msg: TMessage); message WM_Move;
 
+  protected
+    procedure DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer); override;
+
   public
+    property StatusImages: TImageList read FStatusImages;
     { Public 宣言 }
     procedure ReadYearDat;
     procedure UpdateListView;
@@ -2111,8 +2119,8 @@ end;
 
 //----------------------------------------------------------------------
 procedure TForm1.FormCreate(Sender: TObject);
-//  myJoyCaps: TJoyCaps;
-
+var
+  Button: TSpeedButton;
 begin
 
   Application.Title := APPNAME;
@@ -2138,7 +2146,20 @@ begin
                        SB_ITEMDISTANCE+3;
 
   StatusBarBuf.Height:=16;
-  StatusBar1.Panels[4].Width:=StatusBarBuf.Width;
+  FDpiImages := TDpiImages.Create(Self);
+  FDpiImages.AddList(ImageList1);
+  FStatusImages := FDpiImages.AddList(ImageList2);
+  FDpiImages.AddList(ImageList3);
+  FDpiImages.AddGlyph(SpeedButton2.Glyph);
+  FDpiImages.AddGlyph(SpeedButton3.Glyph);
+  FDpiImages.AddGlyph(SpeedButton4.Glyph);
+  for Button in TArray<TSpeedButton>.Create(sbtHTTP, sbtMAME, sbtEng,
+    sbtFilter, SpeedButton1) do
+  begin
+    Button.Images := ImageList2;
+    Button.ImageIndex := TCustomAction(Button.Action).ImageIndex;
+  end;
+  UpdateDpiImages;
 
   // TrackList用TList
   TLMaster:=TList.Create;
@@ -2557,6 +2578,9 @@ begin
 
   // ini読み込み
   LoadIni;
+  if (WindowState = wsNormal) and
+    ((Width > Monitor.WorkareaRect.Width) or (Height > Monitor.WorkareaRect.Height)) then
+    MakeFullyVisible;
 
   /// コマンドビューア
   // 一応値をチェック
@@ -2565,7 +2589,7 @@ begin
   if ComViewerLeft < Screen.Width-10 then
     frmCommand.Left := ComViewerLeft
   else
-    frmCommand.Left := Screen.Width-ComViewerWidth;
+    frmCommand.Left := Screen.Width - frmCommand.ScaleValue(ComViewerWidth);
 
   // 下端を超えていないか
   if ComViewerTop < Screen.WorkAreaRect.Bottom-10 then
@@ -2573,8 +2597,9 @@ begin
   else
     frmCommand.Top := Form1.Top;
 
-  frmCommand.Width := ComViewerWidth;
-  frmCommand.Height := ComViewerHeight;
+  frmCommand.Width := frmCommand.ScaleValue(ComViewerWidth);
+  frmCommand.Height := frmCommand.ScaleValue(ComViewerHeight);
+  frmCommand.MakeFullyVisible;
 
   // 常に手前とか
   frmCommand.chkP2.Checked          := ComViewerP2;
@@ -2589,7 +2614,7 @@ begin
   if SoftwareListLeft < Screen.Width-10 then
     frmSoftwareList.Left := SoftwareListLeft
   else
-    frmSoftwareList.Left := Screen.Width-SoftwareListWidth;
+    frmSoftwareList.Left := Screen.Width - frmSoftwareList.ScaleValue(SoftwareListWidth);
 
   // 下端を超えていないか
   if SoftwareListTop < Screen.WorkAreaRect.Bottom-10 then
@@ -2597,8 +2622,9 @@ begin
   else
     frmSoftwareList.Top := Form1.Top;
 
-  frmSoftwareList.Width := SoftwareListWidth;
-  frmSoftwareList.Height := SoftwareListHeight;
+  frmSoftwareList.Width := frmSoftwareList.ScaleValue(SoftwareListWidth);
+  frmSoftwareList.Height := frmSoftwareList.ScaleValue(SoftwareListHeight);
+  frmSoftwareList.MakeFullyVisible;
 
 
   // ソフトウェアリスト初期化
@@ -3355,16 +3381,16 @@ end;
 procedure TForm1.actShotSizeLargeExecute(Sender: TObject);
 begin
 //  actShotSizeLarge.Checked:=True;
-  Panel3.Width:=411;
-  Panel15.Height:=304;
+  Panel3.Width := ScaleValue(411);
+  Panel15.Height := ScaleValue(304);
   SetSnap;
 end;
 
 procedure TForm1.actShotSizeNormalExecute(Sender: TObject);
 begin
 //  actShotSizeNormal.Checked:=True;
-  Panel3.Width:=331;
-  Panel15.Height:=244;
+  Panel3.Width := ScaleValue(331);
+  Panel15.Height := ScaleValue(244);
   SetSnap;
 
 end;
@@ -3372,8 +3398,8 @@ end;
 procedure TForm1.actShotSizeVerticalExecute(Sender: TObject);
 begin
 //  actShotSizeVertical.Checked:=True;
-  Panel3.Width:=251;
-  Panel15.Height:=324;
+  Panel3.Width := ScaleValue(251);
+  Panel15.Height := ScaleValue(324);
   SetSnap;
 end;
 
@@ -3381,8 +3407,8 @@ end;
 procedure TForm1.actShotSizeXLExecute(Sender: TObject);
 begin
 //  actShotSizeLarge.Checked:=True;
-  Panel3.Width:=651;
-  Image32.Height:=480;
+  Panel3.Width := ScaleValue(651);
+  Image32.Height := ScaleValue(480);
   SetSnap;
 end;
 
@@ -3596,16 +3622,8 @@ end;
 procedure TForm1.actVSearchBarExecute(Sender: TObject);
 begin
 
-  Panel12.Visible:=not Panel12.Visible;
-
-  if Panel12.Visible then
-  begin
-    actVSearchBar.ImageIndex:=32;
-  end
-  else
-  begin
-    actVSearchBar.ImageIndex:=33;
-  end;
+  Panel12.Visible := not Panel12.Visible;
+  actVSearchBarUpdate(Sender);
 
 end;
 
@@ -3613,9 +3631,16 @@ procedure TForm1.actVSearchBarUpdate(Sender: TObject);
 begin
 
   if Panel12.Visible then
-    actVSearchBar.Caption:='検索パネルを隠す'
+  begin
+    actVSearchBar.Caption := '検索パネルを隠す';
+    actVSearchBar.ImageIndex := 32;
+  end
   else
-    actVSearchBar.Caption:='検索パネルを表示';
+  begin
+    actVSearchBar.Caption := '検索パネルを表示';
+    actVSearchBar.ImageIndex := 33;
+  end;
+  sbtFilter.ImageIndex := actVSearchBar.ImageIndex;
 
 
 end;
@@ -4271,45 +4296,45 @@ begin
   StatusBarBuf.Canvas.FillRect(Rect(0,0,StatusBarBuf.Width,StatusBarBuf.Height));
   SB_HintText:='';
 
-  ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN ,0,20); // 動作
+  FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN ,0,20); // 動作
 
-  ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN +
+  FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN +
                   (32+SB_ITEMDISTANCE)*1,0,23);            // GFX
-  ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN +
+  FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN +
                   (32+SB_ITEMDISTANCE)*2+SB_MARKDISTANCE,0,21); // 色
-  ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN +
+  FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN +
                   (32+SB_ITEMDISTANCE)*3+SB_MARKDISTANCE,0,22); // 音
-  ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN +
+  FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN +
                   (32+SB_ITEMDISTANCE)*4+SB_MARKDISTANCE,0,24); // プロテクト
-  ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN +
+  FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN +
                   (32+SB_ITEMDISTANCE)*5+SB_MARKDISTANCE,0,34); // セーブステート
 
 
   if Idx=-1 then
   begin
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+16,0,28); //
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*1+16,0,28); // GFX
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*2+16,0,28); // 色
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*3+16,0,28); // 音
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*4+16,0,28); // プロテクト
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*5+16,0,28); // セーブステート
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+16,0,28); //
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*1+16,0,28); // GFX
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*2+16,0,28); // 色
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*3+16,0,28); // 音
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*4+16,0,28); // プロテクト
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*5+16,0,28); // セーブステート
   end
   else
   begin
     if PRecordSet(TLMaster[Idx]).Status then // 動作
-      ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+16+SB_MARKDISTANCE, 0,25)
+      FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+16+SB_MARKDISTANCE, 0,25)
     else
-      ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+16+SB_MARKDISTANCE, 0,27);
+      FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+16+SB_MARKDISTANCE, 0,27);
 
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*1+16,
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*1+16,
                     0,25+Ord(PRecordSet(TLMaster[Idx]).GFX)); // GFX
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*2+16,
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*2+16,
                     0,25+Ord(PRecordSet(TLMaster[Idx]).Color)); // 色
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*3+16,
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*3+16,
                     0,25+Ord(PRecordSet(TLMaster[Idx]).Sound)); // 音
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*4+16,
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*4+16,
                     0,25+Ord(PRecordSet(TLMaster[Idx]).Protect)); // プロテクト
-    ImageList2.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*5+16,
+    FStatusImages.Draw(StatusBarBuf.Canvas, SB_LRMARGIN+(32+SB_ITEMDISTANCE+SB_MARKDISTANCE)*5+16,
                     0,25+Ord(PRecordSet(TLMaster[Idx]).SaveState)); // セーブステート
 
     if not PRecordSet(TLMaster[Idx]).Status then
@@ -4346,6 +4371,38 @@ begin
 
 end;
 
+procedure TForm1.UpdateDpiImages;
+begin
+  // TButtonedEdit ignores image-list changes until its window exists.
+  if not edtSearch.HandleAllocated then
+    edtSearch.Images := nil;
+  FDpiImages.ScaleForPPI(CurrentPPI);
+  edtSearch.Images := ImageList3;
+  StatusBar1.Panels[4].Width := ScaleValue(StatusBarBuf.Width);
+  StatusBar1Resize(StatusBar1);
+  StatusBar1.Invalidate;
+end;
+
+procedure TForm1.DoAfterMonitorDpiChanged(OldDPI, NewDPI: Integer);
+begin
+  inherited;
+  if Assigned(FDpiImages) then
+    UpdateDpiImages;
+end;
+
+procedure TForm1.SetInfoPanelGlyph(Index: Integer);
+var
+  Glyph: TBitmap;
+begin
+  Glyph := TBitmap.Create;
+  try
+    FStatusImages.GetBitmap(Index, Glyph);
+    FDpiImages.SetGlyphSource(SpeedButton3.Glyph, Glyph);
+  finally
+    Glyph.Free;
+  end;
+end;
+
 procedure TForm1.StatusBar1DrawPanel(StatusBar: TStatusBar;
   Panel: TStatusPanel; const Rect: TRect);
 var Rct,DRct:TRect;
@@ -4364,17 +4421,13 @@ begin
               Rct,
               DT_CENTER);
   end
-  else
+  else if Assigned(StatusBarBuf) then
   begin
-    Rct.Left:=0;
-    Rct.Top:=0;
-    Rct.Right:=StatusBarBuf.Width;
-    Rct.Bottom:=StatusBarBuf.Height;
-
-    DRct:=Rect;
-    DRct.Right:=DRct.Left+StatusBarBuf.Width;
-
-    StatusBar1.Canvas.CopyRect(DRct,StatusBarBuf.Canvas,Rct);
+    DRct := Rect;
+    DRct.Right := DRct.Left + ScaleValue(StatusBarBuf.Width);
+    DRct.Top := Rect.Top + (Rect.Height - ScaleValue(StatusBarBuf.Height)) div 2;
+    DRct.Bottom := DRct.Top + ScaleValue(StatusBarBuf.Height);
+    DrawNearest(StatusBar1.Canvas, DRct, StatusBarBuf);
   end;
 
 end;
@@ -5439,8 +5492,7 @@ begin
     Bevel5.Visible:=False;
     //Panel9.Height:=25;
     Panel9.Height:=trunc(edtZipName.Height*1.5);
-    SpeedButton3.Glyph:=nil;
-    ImageList2.GetBitmap(32,SpeedButton3.Glyph);
+    SetInfoPanelGlyph(32);
     Memo1Change(Nil);
     Panel9.Repaint;
   end
@@ -5448,9 +5500,8 @@ begin
   begin
     InfoPanel:=True;
     Bevel5.Visible:=True;
-    Panel9.Height:=300;
-    SpeedButton3.Glyph:=nil;
-    ImageList2.GetBitmap(33,SpeedButton3.Glyph);
+    Panel9.Height := ScaleValue(300);
+    SetInfoPanelGlyph(33);
     Memo1Change(Nil);
   end;
 
