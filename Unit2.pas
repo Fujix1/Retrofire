@@ -1,4 +1,4 @@
-  unit Unit2;
+ï»¿  unit Unit2;
 
 interface
 
@@ -26,9 +26,9 @@ type
     procedure Timer1Timer(Sender: TObject);
     
   private
-    { Private éŒ¾ }
+    { Private å®£è¨€ }
   public
-    { Public éŒ¾ }
+    { Public å®£è¨€ }
   end;
 
   function ExtractListXML: boolean;
@@ -115,11 +115,11 @@ begin
   LastExePath:=ExtractFilePath(OpenDialog1.FileName);
 
 
-  // softwarelist‚Ìo—Í --------------------------------------------------
+  // softwarelistã®å‡ºåŠ› --------------------------------------------------
   if chkSoftList.Checked then
   begin
     try
-      Label4.Caption:='listsoftwareo—Í’†...';
+      Label4.Caption:='listsoftwareå‡ºåŠ›ä¸­...';
 
       Application.ProcessMessages;
 
@@ -135,10 +135,11 @@ begin
 
       SetLength(parameter, Length(parameter));
 
-      // ƒRƒ“ƒ\[ƒ‹‚ğ‰B‚µ‚½ó‘Ô‚Å‹N“®‚·‚é
+      // ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚’éš ã—ãŸçŠ¶æ…‹ã§èµ·å‹•ã™ã‚‹
+      SI.dwFlags := SI.dwFlags or STARTF_USESHOWWINDOW;
       SI.wShowWindow := SW_HIDE;
 
-      UniqueString(parameter);  // w’è‚³‚ê‚½•¶š—ñ‚ª 1 ‚Â‚ÌQÆƒJƒEƒ“ƒg‚ğ‚Â‚±‚Æ‚ğ•ÛØ‚µ‚Ü‚·
+      UniqueString(parameter);  // æŒ‡å®šã•ã‚ŒãŸæ–‡å­—åˆ—ãŒ 1 ã¤ã®å‚ç…§ã‚«ã‚¦ãƒ³ãƒˆã‚’æŒã¤ã“ã¨ã‚’ä¿è¨¼ã—ã¾ã™
 
       if not CreateProcessW(
                           nil,
@@ -146,16 +147,16 @@ begin
                           nil,
                           nil,
                           False,
-                          CREATE_DEFAULT_ERROR_MODE,
+                          CREATE_DEFAULT_ERROR_MODE or CREATE_NO_WINDOW,
                           nil,
-                          PWideChar(ExtractFilePath(Edit2.Text)),  // ƒJƒŒƒ“ƒgƒfƒBƒŒƒNƒgƒŠ‚Ímame–{‘Ì‚¶‚á‚È‚¢‚Æ“®‚©‚È‚¢
+                          PWideChar(ExtractFilePath(Edit2.Text)),  // ã‚«ãƒ¬ãƒ³ãƒˆãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã¯mameæœ¬ä½“ã˜ã‚ƒãªã„ã¨å‹•ã‹ãªã„
                           SI,
                           PI
                           )
       then
         Exit;
 
-      // ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚ÌI—¹‘Ò‚¿
+      // ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ã®çµ‚äº†å¾…ã¡
       try
         while (WaitForSingleObject(PI.hProcess, 100) = WAIT_TIMEOUT) and
               (CancelFlag=False) do
@@ -175,10 +176,10 @@ begin
         exit;
       end;
 
-      /// listsoftware ‚Ì‰ğÍ ---------------------------------------------------
+      /// listsoftware ã®è§£æ ---------------------------------------------------
       if processSoftwareList(ExeDir+'listsoftware.tmp') = False then
       begin
-        MessageBox(Form2.Handle,'listsoftwareƒtƒ@ƒCƒ‹‚ª³‚µ‚­o—Í‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB',APPNAME,MB_OK or MB_ICONERROR);
+        MessageBox(Form2.Handle,'listsoftwareãƒ•ã‚¡ã‚¤ãƒ«ãŒæ­£ã—ãå‡ºåŠ›ã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚',APPNAME,MB_OK or MB_ICONERROR);
         ModalResult:=mrCancel;
       end;
     finally
@@ -191,11 +192,11 @@ begin
 
   try
 
-    Label4.Caption:='listxmlo—Í’†...';
+    Label4.Caption:='listxmlå‡ºåŠ›ä¸­...';
 
     Application.ProcessMessages;
 
-    /// listxml‚Ìo—Í ---------------------------------------------------
+    /// listxmlã®å‡ºåŠ› ---------------------------------------------------
     if FileExists(ExeDir+'listxml.tmp') then
       DeleteFile(ExeDir+'listxml.tmp');
 
@@ -208,10 +209,11 @@ begin
 
     SetLength(parameter, Length(parameter));
 
-    // ƒRƒ“ƒ\[ƒ‹‚ğ‰B‚µ‚½ó‘Ô‚Å‹N“®‚·‚é
+    // ã‚³ãƒ³ã‚½ãƒ¼ãƒ«ã‚’éš ã—ãŸçŠ¶æ…‹ã§èµ·å‹•ã™ã‚‹
+    SI.dwFlags := SI.dwFlags or STARTF_USESHOWWINDOW;
     SI.wShowWindow := SW_HIDE;
 
-    UniqueString(parameter);  // w’è‚³‚ê‚½•¶š—ñ‚ª 1 ‚Â‚ÌQÆƒJƒEƒ“ƒg‚ğ‚Â‚±‚Æ‚ğ•ÛØ‚µ‚Ü‚·
+    UniqueString(parameter);  // æŒ‡å®šã•ã‚ŒãŸæ–‡å­—åˆ—ãŒ 1 ã¤ã®å‚ç…§ã‚«ã‚¦ãƒ³ãƒˆã‚’æŒã¤ã“ã¨ã‚’ä¿è¨¼ã—ã¾ã™
 
     if not CreateProcessW(
                         nil,
@@ -219,7 +221,7 @@ begin
                         nil,
                         nil,
                         False,
-                        CREATE_DEFAULT_ERROR_MODE,
+                        CREATE_DEFAULT_ERROR_MODE or CREATE_NO_WINDOW,
                         nil,
                         PWideChar(ExeDir),
                         SI,
@@ -228,7 +230,7 @@ begin
     then
       Exit;
 
-    // ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚ÌI—¹‘Ò‚¿
+    // ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ã®çµ‚äº†å¾…ã¡
     try
       while (WaitForSingleObject(PI.hProcess, 100) = WAIT_TIMEOUT) and
             (CancelFlag=False) do
@@ -249,10 +251,10 @@ begin
     end;
 
 
-    /// listxml‚Ì‰ğÍ ---------------------------------------------------
+    /// listxmlã®è§£æ ---------------------------------------------------
     if ExtractListXML=False then
     begin
-      MessageBox(Form2.Handle,'listxmlƒtƒ@ƒCƒ‹‚ª³‚µ‚­o—Í‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB',APPNAME,MB_OK or MB_ICONERROR);
+      MessageBox(Form2.Handle,'listxmlãƒ•ã‚¡ã‚¤ãƒ«ãŒæ­£ã—ãå‡ºåŠ›ã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚',APPNAME,MB_OK or MB_ICONERROR);
       ModalResult:=mrCancel;
     end;
 
@@ -260,7 +262,7 @@ begin
     Screen.Cursor := Save_Cursor;  // Always restore to normal
   end;
 
-  // ¬Œ÷‚µ‚½ê‡ listxml‚Ìtempƒtƒ@ƒCƒ‹íœ
+  // æˆåŠŸã—ãŸå ´åˆ listxmlã®tempãƒ•ã‚¡ã‚¤ãƒ«å‰Šé™¤
   if ModalResult=mrOK then
   begin
     if FileExists(ExeDir+'listxml.tmp') then
@@ -285,7 +287,7 @@ end;
 
 
 //------------------------------------------------------------------------------
-// ƒ\ƒtƒgƒŠƒXƒg‚ğ‰ğÍ‚µ‚Ätsv‘‚«o‚µ
+// ã‚½ãƒ•ãƒˆãƒªã‚¹ãƒˆã‚’è§£æã—ã¦tsvæ›¸ãå‡ºã—
 function processSoftwareList(FILEPATH :String): boolean;
 
 type
@@ -304,7 +306,7 @@ var
   softlist : TList;
   NewSoftware : PSoftware;
 
-  Rec : TSearchRec; // ƒtƒ@ƒCƒ‹ƒTƒCƒYæ“¾—p
+  Rec : TSearchRec; // ãƒ•ã‚¡ã‚¤ãƒ«ã‚µã‚¤ã‚ºå–å¾—ç”¨
   fs : single;
   F1, F2 : TextFile;
   St, temp, output, S: string;
@@ -333,7 +335,7 @@ var
     st := StringReplace( st, '&gt;','>', [rfReplaceAll]);
     st := StringReplace( st, '&amp;','&', [rfReplaceAll]);
     st := StringReplace( st, '&quot;','"', [rfReplaceAll]);
-    st := StringReplace( st, '@',' ', [rfReplaceAll]);
+    st := StringReplace( st, 'ã€€',' ', [rfReplaceAll]);
     st := ZenToHan(st);
     result:=st;
   end;
@@ -341,75 +343,75 @@ var
   function translate(st: string):string;
   begin
 
-    st := StringReplace( st, 'Nintendo Entertainment System cartridges','”C“V“°ƒtƒ@ƒ~ƒŠ[ƒRƒ“ƒsƒ…[ƒ^ƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Nintendo Entertainment System','”C“V“°ƒtƒ@ƒ~ƒŠ[ƒRƒ“ƒsƒ…[ƒ^', [rfReplaceAll]);
-    st := StringReplace( st, 'Nintendo SNES cartridges','”C“V“°ƒX[ƒp[ƒtƒ@ƒ~ƒRƒ“ƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Nintendo SNES - Sufami Turbo cartridges','”C“V“°ƒX[ƒp[ƒtƒ@ƒ~ƒRƒ“ - ƒX[ƒtƒ@ƒ~ƒ^[ƒ{ƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Nintendo SNES Satellaview Memory Packs','”C“V“°ƒX[ƒp[ƒtƒ@ƒ~ƒRƒ“ƒTƒeƒ‰ƒrƒ…[ƒƒ‚ƒŠƒpƒbƒN', [rfReplaceAll]);
-    st := StringReplace( st, 'Nintendo Virtual Boy cartridges','”C“V“°ƒo[ƒ`ƒƒƒ‹ƒ{[ƒCƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Nintendo Entertainment System - Datach Joint ROM System mini-cartridges','”C“V“°ƒtƒ@ƒ~ƒŠ[ƒRƒ“ƒsƒ…[ƒ^ - ƒf[ƒ^ƒbƒNƒWƒ‡ƒCƒ“ƒgROMƒVƒXƒeƒ€ƒ~ƒjƒJƒZƒbƒg', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo Entertainment System cartridges','ä»»å¤©å ‚ãƒ•ã‚¡ãƒŸãƒªãƒ¼ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo Entertainment System','ä»»å¤©å ‚ãƒ•ã‚¡ãƒŸãƒªãƒ¼ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo SNES cartridges','ä»»å¤©å ‚ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒ•ã‚¡ãƒŸã‚³ãƒ³ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo SNES - Sufami Turbo cartridges','ä»»å¤©å ‚ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒ•ã‚¡ãƒŸã‚³ãƒ³ - ã‚¹ãƒ¼ãƒ•ã‚¡ãƒŸã‚¿ãƒ¼ãƒœã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo SNES Satellaview Memory Packs','ä»»å¤©å ‚ã‚¹ãƒ¼ãƒ‘ãƒ¼ãƒ•ã‚¡ãƒŸã‚³ãƒ³ã‚µãƒ†ãƒ©ãƒ“ãƒ¥ãƒ¼ãƒ¡ãƒ¢ãƒªãƒ‘ãƒƒã‚¯', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo Virtual Boy cartridges','ä»»å¤©å ‚ãƒãƒ¼ãƒãƒ£ãƒ«ãƒœãƒ¼ã‚¤ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo Entertainment System - Datach Joint ROM System mini-cartridges','ä»»å¤©å ‚ãƒ•ã‚¡ãƒŸãƒªãƒ¼ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ - ãƒ‡ãƒ¼ã‚¿ãƒƒã‚¯ã‚¸ãƒ§ã‚¤ãƒ³ãƒˆROMã‚·ã‚¹ãƒ†ãƒ ãƒŸãƒ‹ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
 
-    st := StringReplace( st, 'Nantettatte!! Baseball mini-cartridges','‚È‚ñ‚Ä‚Á‚½‚Á‚Äƒx[ƒXƒ{[ƒ‹ ƒ~ƒjƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Karaoke Studio expansion cartridges','ƒJƒ‰ƒIƒPƒXƒ^ƒWƒIŠg’£ƒJƒZƒbƒg', [rfReplaceAll]);
+    st := StringReplace( st, 'Nantettatte!! Baseball mini-cartridges','ãªã‚“ã¦ã£ãŸã£ã¦ãƒ™ãƒ¼ã‚¹ãƒœãƒ¼ãƒ« ãƒŸãƒ‹ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Karaoke Studio expansion cartridges','ã‚«ãƒ©ã‚ªã‚±ã‚¹ã‚¿ã‚¸ã‚ªæ‹¡å¼µã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
 
-    st := StringReplace( st, 'Nintendo Famicom Family BASIC cassettes','”C“V“°ƒtƒ@ƒ~ƒŠ[ƒx[ƒVƒbƒNƒe[ƒv', [rfReplaceAll]);
-    st := StringReplace( st, 'Nintendo Famicom Disk images','”C“V“°ƒtƒ@ƒ~ƒRƒ“ƒfƒBƒXƒNƒVƒXƒeƒ€ƒCƒ[ƒW', [rfReplaceAll]);
-    st := StringReplace( st, 'Nintendo Game Boy cartridges','”C“V“°ƒQ[ƒ€ƒ{[ƒCƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Nintendo Game Boy Color cartridges','”C“V“°ƒQ[ƒ€ƒ{[ƒCƒJƒ‰[ƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Nintendo Game Boy Advance cartridges','”C“V“°ƒQ[ƒ€ƒ{[ƒCƒAƒhƒoƒ“ƒXƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Sega Dreamcast GD-ROMs','ƒZƒKƒhƒŠ[ƒ€ƒLƒƒƒXƒgGD-ROM', [rfReplaceAll]);
-    st := StringReplace( st, 'Sega Game Gear cartridges','ƒZƒKƒQ[ƒ€ƒMƒAƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Sega Saturn cartridges','ƒZƒKƒTƒ^[ƒ“ƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Sega Saturn CD-ROM','ƒZƒKƒTƒ^[ƒ“CD-ROM', [rfReplaceAll]);
-    st := StringReplace( st, 'Sega Mega CD (Euro) CD-ROMs','ƒZƒKƒƒKCD (Euro”Å) CD-ROM', [rfReplaceAll]);
-    st := StringReplace( st, 'Sega Mega CD (Jpn) CD-ROMs','ƒZƒKƒƒKCD (“ú–{”Å) CD-ROM', [rfReplaceAll]);
-    st := StringReplace( st, 'Sega MegaDrive/Genesis cartridges','ƒZƒKƒƒKƒhƒ‰ƒCƒu/GenesisƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Sega Master System cartridges','ƒZƒKƒ}ƒXƒ^[ƒVƒXƒeƒ€ƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'Sega SG-1000 and SG-1000 Mark II cartridges','ƒZƒKSG-1000/SG-1000 Mark IIƒJƒZƒbƒg', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo Famicom Family BASIC cassettes','ä»»å¤©å ‚ãƒ•ã‚¡ãƒŸãƒªãƒ¼ãƒ™ãƒ¼ã‚·ãƒƒã‚¯ãƒ†ãƒ¼ãƒ—', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo Famicom Disk images','ä»»å¤©å ‚ãƒ•ã‚¡ãƒŸã‚³ãƒ³ãƒ‡ã‚£ã‚¹ã‚¯ã‚·ã‚¹ãƒ†ãƒ ã‚¤ãƒ¡ãƒ¼ã‚¸', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo Game Boy cartridges','ä»»å¤©å ‚ã‚²ãƒ¼ãƒ ãƒœãƒ¼ã‚¤ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo Game Boy Color cartridges','ä»»å¤©å ‚ã‚²ãƒ¼ãƒ ãƒœãƒ¼ã‚¤ã‚«ãƒ©ãƒ¼ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Nintendo Game Boy Advance cartridges','ä»»å¤©å ‚ã‚²ãƒ¼ãƒ ãƒœãƒ¼ã‚¤ã‚¢ãƒ‰ãƒãƒ³ã‚¹ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Sega Dreamcast GD-ROMs','ã‚»ã‚¬ãƒ‰ãƒªãƒ¼ãƒ ã‚­ãƒ£ã‚¹ãƒˆGD-ROM', [rfReplaceAll]);
+    st := StringReplace( st, 'Sega Game Gear cartridges','ã‚»ã‚¬ã‚²ãƒ¼ãƒ ã‚®ã‚¢ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Sega Saturn cartridges','ã‚»ã‚¬ã‚µã‚¿ãƒ¼ãƒ³ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Sega Saturn CD-ROM','ã‚»ã‚¬ã‚µã‚¿ãƒ¼ãƒ³CD-ROM', [rfReplaceAll]);
+    st := StringReplace( st, 'Sega Mega CD (Euro) CD-ROMs','ã‚»ã‚¬ãƒ¡ã‚¬CD (Euroç‰ˆ) CD-ROM', [rfReplaceAll]);
+    st := StringReplace( st, 'Sega Mega CD (Jpn) CD-ROMs','ã‚»ã‚¬ãƒ¡ã‚¬CD (æ—¥æœ¬ç‰ˆ) CD-ROM', [rfReplaceAll]);
+    st := StringReplace( st, 'Sega MegaDrive/Genesis cartridges','ã‚»ã‚¬ãƒ¡ã‚¬ãƒ‰ãƒ©ã‚¤ãƒ–/Genesisã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Sega Master System cartridges','ã‚»ã‚¬ãƒã‚¹ã‚¿ãƒ¼ã‚·ã‚¹ãƒ†ãƒ ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'Sega SG-1000 and SG-1000 Mark II cartridges','ã‚»ã‚¬SG-1000/SG-1000 Mark IIã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
 
-    st := StringReplace( st, 'Sony Playstation CD-ROMs','ƒ\ƒj[ƒvƒŒƒCƒXƒe[ƒVƒ‡ƒ“CD-ROM', [rfReplaceAll]);
-    st := StringReplace( st, 'Fujitsu FM-7 cassettes','•xm’ÊFM-7ƒJƒZƒbƒgƒe[ƒv', [rfReplaceAll]);
-    st := StringReplace( st, 'Fujitsu FM-7 disk images','•xm’ÊFM-7ƒfƒBƒXƒN', [rfReplaceAll]);
-    st := StringReplace( st, 'Fujitsu FM-77AV disk images','•xm’ÊFM-77AVƒfƒBƒXƒN', [rfReplaceAll]);
-    st := StringReplace( st, 'Fujitsu FM Towns CD-ROMs','•xm’ÊFM TOWNS CD-ROM', [rfReplaceAll]);
-    st := StringReplace( st, 'Fujitsu FM Towns cracked floppy disk images','•xm’ÊFM TOWNSƒtƒƒbƒs[ƒfƒBƒXƒN(ƒNƒ‰ƒbƒNÏ‚İ)', [rfReplaceAll]);
-    st := StringReplace( st, 'Fujitsu FM Towns miscellaneous floppy disk images','•xm’ÊFM TOWNSƒtƒƒbƒs[ƒfƒBƒXƒN(‚»‚Ì‘¼)', [rfReplaceAll]);
-    st := StringReplace( st, 'Fujitsu FM Towns original floppy disk images','•xm’ÊFM TOWNSƒtƒƒbƒs[ƒfƒBƒXƒN(ƒIƒŠƒWƒiƒ‹)', [rfReplaceAll]);
-    st := StringReplace( st, 'SNK NeoGeo CD CD-ROMs','SNKƒlƒIƒWƒICD CD-ROM', [rfReplaceAll]);
-    st := StringReplace( st, 'SNK Neo-Geo cartridges','SNKƒlƒIƒWƒIƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'SNK Neo Geo Pocket cartridges','SNKƒlƒIƒWƒIƒ|ƒPƒbƒgƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'SNK Neo Geo Pocket Color cartridges','SNKƒlƒIƒWƒIƒ|ƒPƒbƒgƒJƒ‰[ƒJƒZƒbƒg', [rfReplaceAll]);
+    st := StringReplace( st, 'Sony Playstation CD-ROMs','ã‚½ãƒ‹ãƒ¼ãƒ—ãƒ¬ã‚¤ã‚¹ãƒ†ãƒ¼ã‚·ãƒ§ãƒ³CD-ROM', [rfReplaceAll]);
+    st := StringReplace( st, 'Fujitsu FM-7 cassettes','å¯Œå£«é€šFM-7ã‚«ã‚»ãƒƒãƒˆãƒ†ãƒ¼ãƒ—', [rfReplaceAll]);
+    st := StringReplace( st, 'Fujitsu FM-7 disk images','å¯Œå£«é€šFM-7ãƒ‡ã‚£ã‚¹ã‚¯', [rfReplaceAll]);
+    st := StringReplace( st, 'Fujitsu FM-77AV disk images','å¯Œå£«é€šFM-77AVãƒ‡ã‚£ã‚¹ã‚¯', [rfReplaceAll]);
+    st := StringReplace( st, 'Fujitsu FM Towns CD-ROMs','å¯Œå£«é€šFM TOWNS CD-ROM', [rfReplaceAll]);
+    st := StringReplace( st, 'Fujitsu FM Towns cracked floppy disk images','å¯Œå£«é€šFM TOWNSãƒ•ãƒ­ãƒƒãƒ”ãƒ¼ãƒ‡ã‚£ã‚¹ã‚¯(ã‚¯ãƒ©ãƒƒã‚¯æ¸ˆã¿)', [rfReplaceAll]);
+    st := StringReplace( st, 'Fujitsu FM Towns miscellaneous floppy disk images','å¯Œå£«é€šFM TOWNSãƒ•ãƒ­ãƒƒãƒ”ãƒ¼ãƒ‡ã‚£ã‚¹ã‚¯(ãã®ä»–)', [rfReplaceAll]);
+    st := StringReplace( st, 'Fujitsu FM Towns original floppy disk images','å¯Œå£«é€šFM TOWNSãƒ•ãƒ­ãƒƒãƒ”ãƒ¼ãƒ‡ã‚£ã‚¹ã‚¯(ã‚ªãƒªã‚¸ãƒŠãƒ«)', [rfReplaceAll]);
+    st := StringReplace( st, 'SNK NeoGeo CD CD-ROMs','SNKãƒã‚ªã‚¸ã‚ªCD CD-ROM', [rfReplaceAll]);
+    st := StringReplace( st, 'SNK Neo-Geo cartridges','SNKãƒã‚ªã‚¸ã‚ªã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'SNK Neo Geo Pocket cartridges','SNKãƒã‚ªã‚¸ã‚ªãƒã‚±ãƒƒãƒˆã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'SNK Neo Geo Pocket Color cartridges','SNKãƒã‚ªã‚¸ã‚ªãƒã‚±ãƒƒãƒˆã‚«ãƒ©ãƒ¼ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
 
-    st := StringReplace( st, 'Sharp X68k disk images','ƒVƒƒ[ƒvX68000ƒfƒBƒXƒN', [rfReplaceAll]);
-    st := StringReplace( st, 'Sharp MZ-2200 cassettes','ƒVƒƒ[ƒvMZ-2200ƒJƒZƒbƒgƒe[ƒv', [rfReplaceAll]);
-    st := StringReplace( st, 'Sharp MZ-700 cassettes','ƒVƒƒ[ƒvMZ-700ƒJƒZƒbƒgƒe[ƒv', [rfReplaceAll]);
-    st := StringReplace( st, 'Sharp MZ-800 cassettes','ƒVƒƒ[ƒvMZ-800ƒJƒZƒbƒgƒe[ƒv', [rfReplaceAll]);
-    st := StringReplace( st, 'Sharp X1 cassettes','ƒVƒƒ[ƒvX1ƒJƒZƒbƒgƒe[ƒv', [rfReplaceAll]);
-    st := StringReplace( st, 'Sharp X1 disk images','ƒVƒƒ[ƒvX1ƒfƒBƒXƒN', [rfReplaceAll]);
+    st := StringReplace( st, 'Sharp X68k disk images','ã‚·ãƒ£ãƒ¼ãƒ—X68000ãƒ‡ã‚£ã‚¹ã‚¯', [rfReplaceAll]);
+    st := StringReplace( st, 'Sharp MZ-2200 cassettes','ã‚·ãƒ£ãƒ¼ãƒ—MZ-2200ã‚«ã‚»ãƒƒãƒˆãƒ†ãƒ¼ãƒ—', [rfReplaceAll]);
+    st := StringReplace( st, 'Sharp MZ-700 cassettes','ã‚·ãƒ£ãƒ¼ãƒ—MZ-700ã‚«ã‚»ãƒƒãƒˆãƒ†ãƒ¼ãƒ—', [rfReplaceAll]);
+    st := StringReplace( st, 'Sharp MZ-800 cassettes','ã‚·ãƒ£ãƒ¼ãƒ—MZ-800ã‚«ã‚»ãƒƒãƒˆãƒ†ãƒ¼ãƒ—', [rfReplaceAll]);
+    st := StringReplace( st, 'Sharp X1 cassettes','ã‚·ãƒ£ãƒ¼ãƒ—X1ã‚«ã‚»ãƒƒãƒˆãƒ†ãƒ¼ãƒ—', [rfReplaceAll]);
+    st := StringReplace( st, 'Sharp X1 disk images','ã‚·ãƒ£ãƒ¼ãƒ—X1ãƒ‡ã‚£ã‚¹ã‚¯', [rfReplaceAll]);
 
-    st := StringReplace( st, 'NEC PC-Engine / Turbografx 16 CD-ROMs','NEC PCƒGƒ“ƒWƒ“ / Turbografx 16 CD-ROM', [rfReplaceAll]);
-    st := StringReplace( st, 'NEC PC-Engine cartridges','NEC PCƒGƒ“ƒWƒ“ HuƒJ[ƒh', [rfReplaceAll]);
+    st := StringReplace( st, 'NEC PC-Engine / Turbografx 16 CD-ROMs','NEC PCã‚¨ãƒ³ã‚¸ãƒ³ / Turbografx 16 CD-ROM', [rfReplaceAll]);
+    st := StringReplace( st, 'NEC PC-Engine cartridges','NEC PCã‚¨ãƒ³ã‚¸ãƒ³ Huã‚«ãƒ¼ãƒ‰', [rfReplaceAll]);
 
     st := StringReplace( st, 'CD-ROMs','CD-ROM', [rfReplaceAll]);
     st := StringReplace( st, 'ROMs','ROM', [rfReplaceAll]);
-    st := StringReplace( st, 'tapes/cartridges','ƒe[ƒv/ƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'cassettes','ƒJƒZƒbƒgƒe[ƒv', [rfReplaceAll]);
-    st := StringReplace( st, 'disk images','ƒfƒBƒXƒN', [rfReplaceAll]);
-    st := StringReplace( st, 'hard disks','ƒn[ƒhƒfƒBƒXƒN', [rfReplaceAll]);
-    st := StringReplace( st, 'floppy disks','ƒtƒƒbƒs[', [rfReplaceAll]);
-    st := StringReplace( st, 'floppy images','ƒtƒƒbƒs[', [rfReplaceAll]);
-    st := StringReplace( st, 'ROM images','ROMƒCƒ[ƒW', [rfReplaceAll]);
-    st := StringReplace( st, 'diskettes','ƒfƒBƒXƒN', [rfReplaceAll]);
-    st := StringReplace( st, 'cartridges','ƒJƒZƒbƒg', [rfReplaceAll]);
-    st := StringReplace( st, 'floppy disk images','ƒtƒƒbƒs[', [rfReplaceAll]);
-    st := StringReplace( st, 'discs','ƒfƒBƒXƒN', [rfReplaceAll]);
-    st := StringReplace( st, 'disks','ƒfƒBƒXƒN', [rfReplaceAll]);
-    st := StringReplace( st, 'floppies','ƒtƒƒbƒs[', [rfReplaceAll]);
+    st := StringReplace( st, 'tapes/cartridges','ãƒ†ãƒ¼ãƒ—/ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'cassettes','ã‚«ã‚»ãƒƒãƒˆãƒ†ãƒ¼ãƒ—', [rfReplaceAll]);
+    st := StringReplace( st, 'disk images','ãƒ‡ã‚£ã‚¹ã‚¯', [rfReplaceAll]);
+    st := StringReplace( st, 'hard disks','ãƒãƒ¼ãƒ‰ãƒ‡ã‚£ã‚¹ã‚¯', [rfReplaceAll]);
+    st := StringReplace( st, 'floppy disks','ãƒ•ãƒ­ãƒƒãƒ”ãƒ¼', [rfReplaceAll]);
+    st := StringReplace( st, 'floppy images','ãƒ•ãƒ­ãƒƒãƒ”ãƒ¼', [rfReplaceAll]);
+    st := StringReplace( st, 'ROM images','ROMã‚¤ãƒ¡ãƒ¼ã‚¸', [rfReplaceAll]);
+    st := StringReplace( st, 'diskettes','ãƒ‡ã‚£ã‚¹ã‚¯', [rfReplaceAll]);
+    st := StringReplace( st, 'cartridges','ã‚«ã‚»ãƒƒãƒˆ', [rfReplaceAll]);
+    st := StringReplace( st, 'floppy disk images','ãƒ•ãƒ­ãƒƒãƒ”ãƒ¼', [rfReplaceAll]);
+    st := StringReplace( st, 'discs','ãƒ‡ã‚£ã‚¹ã‚¯', [rfReplaceAll]);
+    st := StringReplace( st, 'disks','ãƒ‡ã‚£ã‚¹ã‚¯', [rfReplaceAll]);
+    st := StringReplace( st, 'floppies','ãƒ•ãƒ­ãƒƒãƒ”ãƒ¼', [rfReplaceAll]);
 
     result:=st;
   end;
 
-  //ÅŒã‚ÉŒ©‚Â‚©‚é•¶š—ñˆÊ’u‚ğ’²‚×‚é
+  //æœ€å¾Œã«è¦‹ã¤ã‹ã‚‹æ–‡å­—åˆ—ä½ç½®ã‚’èª¿ã¹ã‚‹
   function LastPos(const substr, str: String) : Integer;
   begin
     result := Length(str) - Pos( ReverseString(substr) , ReverseString(str) ) - Length(substr) + 2;
@@ -419,15 +421,15 @@ begin
 
   if not DirectoryExists(ExeDir + SL_DIR) then MkDir(ExeDir + SL_DIR);
 
-  // ƒtƒ@ƒCƒ‹ƒTƒCƒYƒ`ƒFƒbƒN
+  // ãƒ•ã‚¡ã‚¤ãƒ«ã‚µã‚¤ã‚ºãƒã‚§ãƒƒã‚¯
   fs:=0;
   if FindFirst(FILEPATH, faAnyFile, Rec) = 0 then
   begin
-    fs:= Rec.Size / 1024; // KB‚É•ÏŠ·
+    fs:= Rec.Size / 1024; // KBã«å¤‰æ›
   end;
   FindClose(Rec);
 
-  if fs<=20 then // 20kBˆÈ‰º‚È‚ç
+  if fs<=20 then // 20kBä»¥ä¸‹ãªã‚‰
   begin
     result:=False;
     exit;
@@ -452,7 +454,7 @@ begin
 
     while not Eof(F1) do
     begin
-      // softwarelist n‚ß
+      // softwarelist å§‹ã‚
       if (Copy(St,1,14) = #9+'<softwarelist' ) then
       begin
         name := ExtractXML('name', St);
@@ -471,10 +473,10 @@ begin
 
         while (Copy(St,1,15) <> #9+'</softwarelist') do
         begin
-          // software æ“¾
+          // software å–å¾—
           while St <> #9#9+'</software>' do
           begin
-            // software n‚ß
+            // software å§‹ã‚
             if (Copy(St,1,12) = #9#9+'<software ' ) then
             begin
               New(NewSoftware);
@@ -514,7 +516,7 @@ begin
             ReadLn(F1, St);
           end;
 
-          // “ú–{Œê–¼‚ÉŠ‡ŒÊˆÚA
+          // æ—¥æœ¬èªåã«æ‹¬å¼§ç§»æ¤
           if NewSoftware.alt <>'' then
           begin
             Match := RegExp.Match(NewSoftware.desc);
@@ -526,17 +528,17 @@ begin
           ReadLn(F1, St);
         end;
 
-        // Zip–¼¸‡‚Å•À‚×‘Ö‚¦
+        // Zipåæ˜‡é †ã§ä¸¦ã¹æ›¿ãˆ
         softlist.Sort(@AscSort);
 
-        // ƒ\ƒtƒgƒEƒFƒAƒŠƒXƒgƒGƒ“ƒgƒŠ
+        // ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢ãƒªã‚¹ãƒˆã‚¨ãƒ³ãƒˆãƒª
         allCatalog.Add(softlistEntry+inttostr(softlist.Count));
 
         for i:=0 to softlist.Count-1 do
         begin
           Application.ProcessMessages;
 
-          // Š‡ŒÊ‚ğ“ú–{Œêƒ^ƒCƒgƒ‹‚ÉˆÚA
+          // æ‹¬å¼§ã‚’æ—¥æœ¬èªã‚¿ã‚¤ãƒˆãƒ«ã«ç§»æ¤
           {alt := PSoftware(softlist[i]).alt;
           if alt<>'' then
           begin
@@ -590,62 +592,62 @@ end;
 
 
 
-// listxml‚©‚ç‚Ìƒf[ƒ^’Šo
+// listxmlã‹ã‚‰ã®ãƒ‡ãƒ¼ã‚¿æŠ½å‡º
 function ExtractListXML : boolean;
 
   type //
     PListInfo = ^TListInfo;
     TListInfo = record
 
-      ZipName : string;     // Zip–¼
-      DescE   : string;     // ‰pŒê–¼
-      Maker   : string;     // ƒ[ƒJ[
-      Year    : string;     // »‘¢”N
+      ZipName : string;     // Zipå
+      DescE   : string;     // è‹±èªå
+      Maker   : string;     // ãƒ¡ãƒ¼ã‚«ãƒ¼
+      Year    : string;     // è£½é€ å¹´
 
-      CloneOf : string;     // ƒ}ƒXƒ^–¼
-      MasterID: integer;    // ƒ}ƒXƒ^‚ÌID
-      Master  : boolean;    // ƒ}ƒXƒ^
+      CloneOf : string;     // ãƒã‚¹ã‚¿å
+      MasterID: integer;    // ãƒã‚¹ã‚¿ã®ID
+      Master  : boolean;    // ãƒã‚¹ã‚¿
 
       RomOf   : string;     //  RomOf
 
-      SampleOf: string;     // ƒTƒ“ƒvƒ‹–¼
+      SampleOf: string;     // ã‚µãƒ³ãƒ—ãƒ«å
 
-      Vector  : boolean;    // ƒxƒNƒ^[
-      LightGun: boolean;    // Œõüe
-      Analog  : boolean;    // ƒAƒiƒƒO‘€ì
-      Status  : boolean;    // ƒXƒe[ƒ^ƒX Good=True
-      Channels: integer;    // ƒTƒEƒ“ƒhƒ`ƒƒƒ“ƒlƒ‹”
-      Vertical: boolean;    // c‰æ–Ê
+      Vector  : boolean;    // ãƒ™ã‚¯ã‚¿ãƒ¼
+      LightGun: boolean;    // å…‰ç·šéŠƒ
+      Analog  : boolean;    // ã‚¢ãƒŠãƒ­ã‚°æ“ä½œ
+      Status  : boolean;    // ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ Good=True
+      Channels: integer;    // ã‚µã‚¦ãƒ³ãƒ‰ãƒãƒ£ãƒ³ãƒãƒ«æ•°
+      Vertical: boolean;    // ç¸¦ç”»é¢
 
       CPUs    : string;     // CPUs
       Sounds  : string;     // Sound chips
-      Screens : string;     // ‰æ–Êî•ñ
-      NumScreens: integer;  // ‰æ–Ê”
-      Palettesize :integer; // F”
-      ResX    : Word;       // ‰ğ‘œ“xX
-      ResY    : Word;       // ‰ğ‘œ“xY
-      ScanRate: string;     // ƒXƒLƒƒƒ“ƒŒ[ƒg
-      Color   : TGameStatus;// FƒXƒe[ƒ^ƒX
-      Sound   : TGameStatus;// ‰¹ƒXƒe[ƒ^ƒX
-      GFX     : TGameStatus;// GFXƒXƒe[ƒ^ƒX
-      Protect : TGameStatus;// ƒvƒƒeƒNƒgƒXƒe[ƒ^ƒX
-      Cocktail: TGameStatus;// ƒJƒNƒeƒ‹ƒXƒe[ƒ^ƒX
-      SaveState:TGameStatus;// ƒZ[ƒuƒXƒe[ƒg
-      Source  : string;     // ƒ\[ƒXƒtƒ@ƒCƒ‹
+      Screens : string;     // ç”»é¢æƒ…å ±
+      NumScreens: integer;  // ç”»é¢æ•°
+      Palettesize :integer; // è‰²æ•°
+      ResX    : Word;       // è§£åƒåº¦X
+      ResY    : Word;       // è§£åƒåº¦Y
+      ScanRate: string;     // ã‚¹ã‚­ãƒ£ãƒ³ãƒ¬ãƒ¼ãƒˆ
+      Color   : TGameStatus;// è‰²ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+      Sound   : TGameStatus;// éŸ³ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+      GFX     : TGameStatus;// GFXã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+      Protect : TGameStatus;// ãƒ—ãƒ­ãƒ†ã‚¯ãƒˆã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+      Cocktail: TGameStatus;// ã‚«ã‚¯ãƒ†ãƒ«ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+      SaveState:TGameStatus;// ã‚»ãƒ¼ãƒ–ã‚¹ãƒ†ãƒ¼ãƒˆ
+      Source  : string;     // ã‚½ãƒ¼ã‚¹ãƒ•ã‚¡ã‚¤ãƒ«
       CHD     : string;     // CHD
-      CHDOnly : boolean;    // CHD‚Ì‚İ‚ÌƒQ[ƒ€
-      CHDMerge: boolean;    // CHD‚Ìƒ}[ƒWw’è‚ ‚è
-      LD      : boolean;    // ƒŒ[ƒU[ƒfƒBƒXƒN
-      CHDNoDump: boolean;   // CHD–¢‹z‚¢o‚µ
-      isMechanical: boolean;// ƒƒJƒjƒJƒ‹ƒQ[ƒ€
+      CHDOnly : boolean;    // CHDã®ã¿ã®ã‚²ãƒ¼ãƒ 
+      CHDMerge: boolean;    // CHDã®ãƒãƒ¼ã‚¸æŒ‡å®šã‚ã‚Š
+      LD      : boolean;    // ãƒ¬ãƒ¼ã‚¶ãƒ¼ãƒ‡ã‚£ã‚¹ã‚¯
+      CHDNoDump: boolean;   // CHDæœªå¸ã„å‡ºã—
+      isMechanical: boolean;// ãƒ¡ã‚«ãƒ‹ã‚«ãƒ«ã‚²ãƒ¼ãƒ 
 
-      Flag    : boolean;    // ”Ä—p
+      Flag    : boolean;    // æ±ç”¨
   end;
 
   type
     TMakerList = record
-      Maker : string;  // »‘¢Œ³
-      Count : integer; // ƒJƒEƒ“ƒg
+      Maker : string;  // è£½é€ å…ƒ
+      Count : integer; // ã‚«ã‚¦ãƒ³ãƒˆ
       Clone : boolean; //
   end;
 
@@ -674,7 +676,7 @@ function ExtractListXML : boolean;
 
     softlist: TStringList;
 
-    Rec : TSearchRec; // ƒtƒ@ƒCƒ‹ƒTƒCƒYæ“¾—p
+    Rec : TSearchRec; // ãƒ•ã‚¡ã‚¤ãƒ«ã‚µã‚¤ã‚ºå–å¾—ç”¨
     fs : Single;
 
     sltRes  :  TStringList;
@@ -684,25 +686,25 @@ function ExtractListXML : boolean;
 
 begin
 
-  Form2.Label4.Caption:='ƒf[ƒ^‰ğÍ’†...';
+  Form2.Label4.Caption:='ãƒ‡ãƒ¼ã‚¿è§£æä¸­...';
   Application.ProcessMessages;
 
-  // ƒtƒ@ƒCƒ‹‚ª‚ ‚é‚©
+  // ãƒ•ã‚¡ã‚¤ãƒ«ãŒã‚ã‚‹ã‹
   if FileExists(ExeDir+'listxml.tmp')=False then
   begin
     result:=False;
     exit;
   end;
 
-  // ƒtƒ@ƒCƒ‹ƒTƒCƒYƒ`ƒFƒbƒN
+  // ãƒ•ã‚¡ã‚¤ãƒ«ã‚µã‚¤ã‚ºãƒã‚§ãƒƒã‚¯
   fs:=0;
   if FindFirst(ExeDir+'listxml.tmp', faAnyFile, Rec) = 0 then
   begin
-    fs:= Rec.Size / 1024; // KB‚É•ÏŠ·
+    fs:= Rec.Size / 1024; // KBã«å¤‰æ›
   end;
   FindClose(Rec);
 
-  if fs<=10 then // 10kBˆÈ‰º‚È‚ç
+  if fs<=10 then // 10kBä»¥ä¸‹ãªã‚‰
   begin
     result:=False;
     exit;
@@ -732,12 +734,12 @@ begin
 
       ReadLn(F1,St);
 
-      // MAME‚Ìƒo[ƒWƒ‡ƒ“
+      // MAMEã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³
       if Pos('<mame build=',St)<>0 then
       begin
         DatVersion:=ExtractXML('build',St);
 
-        // ƒo[ƒWƒ‡ƒ“‚ÉŠ‡ŒÊ‚ª‚ ‚ê‚Îíœ
+        // ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã«æ‹¬å¼§ãŒã‚ã‚Œã°å‰Šé™¤
         if (Pos('(',DatVersion)<>0) then
         begin
           DatVersion := Copy( DatVersion, 1, Pos('(',DatVersion)-1 );
@@ -745,19 +747,19 @@ begin
 
       end;
 
-      // n‚ß
+      // å§‹ã‚
       if ( (Copy(St,1,6)=#9+'<game') and
            (Pos('runnable="no"',St)=0) and
-           (Pos('isbios="yes"',St)=0) ) // bios‚¶‚á‚È‚¢ (0.117u2)
+           (Pos('isbios="yes"',St)=0) ) // biosã˜ã‚ƒãªã„ (0.117u2)
          or (
            (Copy(St,1,7)=#9+'<machi') and
            (Pos('runnable="no"',St)=0) and
-           (Pos('isbios="yes"',St)=0) ) // bios‚¶‚á‚È‚¢ (0.117u2)
+           (Pos('isbios="yes"',St)=0) ) // biosã˜ã‚ƒãªã„ (0.117u2)
 
          then
       begin
 
-        // ‰Šú‰»
+        // åˆæœŸåŒ–
         New(NewItem);
         SetLength(CPU,0);
         SetLength(Audio,0);
@@ -851,7 +853,7 @@ begin
           begin
             i:=Pos('>',St)+1;
             NewItem.DescE:=NormalizeString(Copy(St,i,PosEx('<',St,i)-i));
-            // update: TAB•¶š‚ª“ü‚Á‚Ä‚éê‡æ‚èœ‚­
+            // update: TABæ–‡å­—ãŒå…¥ã£ã¦ã‚‹å ´åˆå–ã‚Šé™¤ã
 
             NewItem.DescE := StringReplace(NewItem.DescE, #9, ' ', [ rfReplaceAll ]);
 
@@ -916,7 +918,7 @@ begin
           end
           else
 
-          // eƒZƒbƒg‚ÌƒTƒ“ƒvƒ‹ƒ`ƒFƒbƒN
+          // è¦ªã‚»ãƒƒãƒˆã®ã‚µãƒ³ãƒ—ãƒ«ãƒã‚§ãƒƒã‚¯
           if pos('sample name',St)<>0 then
           begin
 
@@ -1009,7 +1011,7 @@ begin
 
           end
           else
-          /// <feature   // V‚µ‚¢ŠeíƒXƒe[ƒ^ƒX‚Ö‚Ì‘Î‰
+          /// <feature   // æ–°ã—ã„å„ç¨®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã¸ã®å¯¾å¿œ
           if Copy(St,1,10)=#9#9+'<feature' then
           begin
 
@@ -1070,7 +1072,7 @@ begin
 
             SetLength(CPU, Length(CPU)+1);
 
-            // CPUƒŠƒXƒg
+            // CPUãƒªã‚¹ãƒˆ
             CPUList.Add(S);
 
             Clock:=StrtoInt(ExtractXML('clock',St));
@@ -1081,18 +1083,18 @@ begin
               S := S+ FormatFloat(' @ #.###### MHz', Clock / 1000000);
 
 
-            // Sound—pCPU
+            // Soundç”¨CPU
             if S2='soundcpu' then
               S:= S+' (sound)'
             else
             if S2='audiocpu' then
               S:= S+' (audio)'
             else
-            // ƒƒCƒ“CPU
+            // ãƒ¡ã‚¤ãƒ³CPU
             if S2='maincpu' then
               S:= S+' (main)'
             else
-            // ‚»‚Ì‘¼‚ÌCPU
+            // ãã®ä»–ã®CPU
             if trim(S2)<>'' then
               S:= S+' ('+S2+')';
 
@@ -1108,16 +1110,16 @@ begin
 
             S:=ExtractXML('name',St);
 
-            // autioƒRƒ“ƒ|[ƒlƒ“ƒg‚ªSpeaker‚Ìê‡‚ğœ‚­
+            // autioã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒSpeakerã®å ´åˆã‚’é™¤ã
             if S<>'Speaker' then
             begin
 
               SetLength(Audio, Length(Audio)+1);
 
-              // Soundƒ`ƒbƒvƒŠƒXƒg‚É’Ç‰Á
+              // Soundãƒãƒƒãƒ—ãƒªã‚¹ãƒˆã«è¿½åŠ 
               SoundList.Add(S);
 
-              if pos('clock',St)<>0 then  // clock‚ª‚ ‚éê‡
+              if pos('clock',St)<>0 then  // clockãŒã‚ã‚‹å ´åˆ
               begin
 
                 Clock:=StrtoInt(ExtractXML('clock',St));
@@ -1204,7 +1206,7 @@ begin
 
         end;
 
-        // ƒ\ƒtƒgƒŠƒXƒg
+        // ã‚½ãƒ•ãƒˆãƒªã‚¹ãƒˆ
         if software <> '' then
         begin
           softlist.Add(software);
@@ -1212,7 +1214,7 @@ begin
         end;
 
 
-        // CPU‚Ü‚Æ‚ß
+        // CPUã¾ã¨ã‚
         St:='';
         for ii:=1 to Length(CPU) do
         begin
@@ -1254,12 +1256,12 @@ begin
             NewItem.Maker:='<unknown>';
 
 
-        // Sounds‚Ü‚Æ‚ß
+        // Soundsã¾ã¨ã‚
         St:='';
         for ii:=1 to Length(Audio) do
         begin
           Count:=1;
-          // d•¡‚ğíœ
+          // é‡è¤‡ã‚’å‰Šé™¤
           for j:=ii+1 to Length(Audio) do
           begin
             if Audio[ii-1] = Audio[j-1] then
@@ -1290,7 +1292,7 @@ begin
         end;
 
         
-        // Screen‚Ü‚Æ‚ß
+        // Screenã¾ã¨ã‚
         St:='';
 
         for ii:=1 to Length(Screen) do
@@ -1316,21 +1318,21 @@ begin
 
         S:='';
         if NewItem.Vector then
-          S:='ƒxƒNƒ^C'
+          S:='ãƒ™ã‚¯ã‚¿ï¼Œ'
         else
-          S:='ƒ‰ƒXƒ^C';
+          S:='ãƒ©ã‚¹ã‚¿ï¼Œ';
 
         if NewItem.Vertical then
-          S:=S+'c•\¦C'
+          S:=S+'ç¸¦è¡¨ç¤ºï¼Œ'
         else
-          S:=S+'‰¡•\¦C';
+          S:=S+'æ¨ªè¡¨ç¤ºï¼Œ';
 
         if (not NewItem.Vector) and (NewItem.Palettesize<>0) then
-          S:=S+InttoStr(NewItem.Palettesize)+'FC';
+          S:=S+InttoStr(NewItem.Palettesize)+'è‰²ï¼Œ';
 
         if NewItem.NumScreens>0 then
         begin
-          S:=S+InttoStr(NewItem.NumScreens)+'‰æ–Ê';
+          S:=S+InttoStr(NewItem.NumScreens)+'ç”»é¢';
           NewItem.Screens:=S+St;
         end
         else
@@ -1343,12 +1345,12 @@ begin
 
       end;
 
-      // I‚í‚è
+      // çµ‚ã‚ã‚Š
       Application.ProcessMessages;
 
     end;
 
-    // ƒ\ƒtƒgƒŠƒXƒgî•ñ‘‚«o‚µ
+    // ã‚½ãƒ•ãƒˆãƒªã‚¹ãƒˆæƒ…å ±æ›¸ãå‡ºã—
     if Form2.chkSoftlist.Checked then
     begin
       if not DirectoryExists(ExeDir + SL_DIR) then MkDir(ExeDir + SL_DIR);
@@ -1362,18 +1364,18 @@ begin
     softlist.Free;
   end;
 
-  // €–Ú‚ª‚«‚¿‚ñ‚Æ“Ç‚İ‚Ü‚ê‚½‚©
+  // é …ç›®ãŒãã¡ã‚“ã¨èª­ã¿è¾¼ã¾ã‚ŒãŸã‹
   if ListInfo.Count=0 then
   begin
     result:=False;
     exit;
   end;
 
-  // Zip–¼¸‡‚Å•À‚×‘Ö‚¦
+  // Zipåæ˜‡é †ã§ä¸¦ã¹æ›¿ãˆ
   ListInfo.Sort(@AscSort);
 
-  // ƒ}ƒXƒ^ID‚ÌŒŸõ
-  Form2.Label4.Caption:='ƒ}ƒXƒ^ŒŸõ’†...';
+  // ãƒã‚¹ã‚¿IDã®æ¤œç´¢
+  Form2.Label4.Caption:='ãƒã‚¹ã‚¿æ¤œç´¢ä¸­...';
   Application.ProcessMessages;
 
   for i:=0 to ListInfo.Count-1 do
@@ -1400,49 +1402,49 @@ begin
 
 
   ///
-  Form2.Label4.Caption:='ƒ[ƒJ[–¼‚Ìi‚è‚İ...';
+  Form2.Label4.Caption:='ãƒ¡ãƒ¼ã‚«ãƒ¼åã®çµã‚Šè¾¼ã¿...';
   Application.ProcessMessages;
 
 
-  // ‘S•”ƒoƒ‰ƒoƒ‰‚É‚·‚é
+  // å…¨éƒ¨ãƒãƒ©ãƒãƒ©ã«ã™ã‚‹
   StrList:=TStringList.Create;
   SL:=TStringList.Create;
 
   for i:=0 to ListInfo.Count-1 do
   begin
 
-    // licensed fromæ‚é
+    // licensed fromå–ã‚‹
     St:=AnsiReplaceStr(St,'licensed from ','');
-    // licenseæ‚é
+    // licenseå–ã‚‹
     St:=AnsiReplaceStr(PListInfo(ListInfo[i]).Maker,' license','');
-    // licenceæ‚é
+    // licenceå–ã‚‹
     St:=AnsiReplaceStr(St,' licence','');
-    // ?‚ğæ‚é
+    // ?ã‚’å–ã‚‹
     St:=AnsiReplaceStr(St,'?','');
     // , supported by
     St:=AnsiReplaceStr(St,', supported by ',#9);
     // , distributed by
     St:=AnsiReplaceStr(St,', distributed by ',#9);
-    // u+v‚ğutabv‚É
+    // ã€Œ+ã€ã‚’ã€Œtabã€ã«
     //St:=AnsiReplaceStr(St,'+',#9);
-    // u[v‚ğæ‚é
+    // ã€Œ[ã€ã‚’å–ã‚‹
     St:=AnsiReplaceStr(St,'[','');
-    // u)v‚ğæ‚é
+    // ã€Œ)ã€ã‚’å–ã‚‹
     St:=AnsiReplaceStr(St,')','');
-    // u(v‚ğutabv‚É
+    // ã€Œ(ã€ã‚’ã€Œtabã€ã«
     St:=AnsiReplaceStr(St,'(',#9);
-    // u]v‚ğutabv‚É
+    // ã€Œ]ã€ã‚’ã€Œtabã€ã«
     St:=AnsiReplaceStr(St,']',#9);
-    // u / v‚ğutabv‚É
+    // ã€Œ / ã€ã‚’ã€Œtabã€ã«
     St:=AnsiReplaceStr(St,' / ',#9);
-    // u/v‚ğutabv‚É
+    // ã€Œ/ã€ã‚’ã€Œtabã€ã«
     St:=AnsiReplaceStr(St,'/',#9);
-    // utab tabv‚ğutabv‚É
+    // ã€Œtab tabã€ã‚’ã€Œtabã€ã«
     St:=AnsiReplaceStr(St,#9+' '+#9,#9);
 
-    // u<unknown>v‚ğuzzz<unknown>v‚É
+    // ã€Œ<unknown>ã€ã‚’ã€Œzzz<unknown>ã€ã«
     St:=AnsiReplaceStr(St,'<unknown>','zzz<unknown>');
-    // u????v‚ğuzzz<unknown>v‚É
+    // ã€Œ????ã€ã‚’ã€Œzzz<unknown>ã€ã«
     St:=AnsiReplaceStr(St,'????','zzz<unknown>');
 
 
@@ -1464,7 +1466,7 @@ begin
 
   StrList.Sort;
 
-  // d•¡‚ğƒJƒEƒ“ƒg
+  // é‡è¤‡ã‚’ã‚«ã‚¦ãƒ³ãƒˆ
   for i:=0 to StrList.Count-1 do
   begin
     if StrList[i]<>'' then
@@ -1485,11 +1487,11 @@ begin
     end;
   end;
 
-  // ô‚İ‚İ
+  // ç•³ã¿è¾¼ã¿
   //Form2.memo1.Lines.Clear;
   for i:=0 to Length(MakerList)-1 do
   begin
-    if MakerList[i].Clone=False then
+    if (MakerList[i].Clone=False) and (MakerList[i].Maker.Length>1) then
     begin
       //Form2.Memo1.Lines.Add(MakerList[i].Maker);
       //Application.ProcessMessages;
@@ -1506,7 +1508,7 @@ begin
   end;
 
 
-  // ˆês‚É‚Ü‚Æ‚ß‚é
+  // ä¸€è¡Œã«ã¾ã¨ã‚ã‚‹
   St:='';
   for i:=1 to Length(MakerList)-1 do
   begin
@@ -1528,16 +1530,16 @@ begin
   SetLength(MakerList,0);
 
 
-  /// ”N‘ãˆê——
+  /// å¹´ä»£ä¸€è¦§
   StrList:=TStringList.Create;
-  StrList.Duplicates:=dupIgnore; // d•¡’Ç‰Á‚µ‚È‚¢
+  StrList.Duplicates:=dupIgnore; // é‡è¤‡è¿½åŠ ã—ãªã„
   StrList.Sorted:=True;
   for i:=0 to ListInfo.Count-1 do
   begin
     StrList.Add(PListInfo(ListInfo[i]).Year);
   end;
 
-  // ????‚ğŒã‚ë‚É‚Á‚Ä‚¢‚­
+  // ????ã‚’å¾Œã‚ã«æŒã£ã¦ã„ã
   StrList.Sorted:=False;
   if StrList[0]='????' then
      StrList.Move(0,StrList.Count-1);
@@ -1549,7 +1551,7 @@ begin
   end;
   FreeAndNil(StrList);
   
-  /// CPUsˆê——
+  /// CPUsä¸€è¦§
   CPUs:=CPUList[0];
   for i:=1 to CPUList.Count-1 do
   begin
@@ -1565,7 +1567,7 @@ begin
   CPUs := AnsiReplaceText( CPUs , '&lt;', '<');
   CPUs := AnsiReplaceText( CPUs , '&gt;', '>');
 
-  /// Soundƒ`ƒbƒvˆê——
+  /// Soundãƒãƒƒãƒ—ä¸€è¦§
   Sounds:=SoundList[0];
   for i:=1 to SoundList.Count-1 do
   begin
@@ -1575,22 +1577,22 @@ begin
   Sounds:=AnsiReplaceText(Sounds,'_',' ');
 
   ////
-  /// o—Í
-  Form2.Label4.Caption:='ƒŠƒ\[ƒXƒtƒ@ƒCƒ‹o—Í’†...';
+  /// å‡ºåŠ›
+  Form2.Label4.Caption:='ãƒªã‚½ãƒ¼ã‚¹ãƒ•ã‚¡ã‚¤ãƒ«å‡ºåŠ›ä¸­...';
   Application.ProcessMessages;
 
   sltRes := TStringList.Create;
 
-  // ƒo[ƒWƒ‡ƒ“
+  // ãƒãƒ¼ã‚¸ãƒ§ãƒ³
   sltRes.Add('ResVersion='+BUILDNO);
 
   if DatVersion<>'' then
     sltRes.Add('version='+DatVersion);
 
-  // ƒ[ƒJ[–¼
+  // ãƒ¡ãƒ¼ã‚«ãƒ¼å
   sltRes.Add(St);
 
-  // ”N‘ã
+  // å¹´ä»£
   sltRes.Add(Years);
 
   // CPUs
@@ -1599,46 +1601,46 @@ begin
   // Sounds
   sltRes.Add(Sounds);
 
-  // ƒQ[ƒ€î•ñ
+  // ã‚²ãƒ¼ãƒ æƒ…å ±
   for i:=0 to ListInfo.Count-1 do
   begin
     St:=
-      PListInfo(ListInfo[i]).ZipName+#9+                  // Zip–¼
-      PListInfo(ListInfo[i]).DescE+#9+                    // ‰pŒê–¼
-      PListInfo(ListInfo[i]).Maker+#9+                    // ƒ[ƒJ[
-      PListInfo(ListInfo[i]).Year+#9+                     // »‘¢”N
-      PListInfo(ListInfo[i]).CloneOf+#9+                  // ƒ}ƒXƒ^–¼
+      PListInfo(ListInfo[i]).ZipName+#9+                  // Zipå
+      PListInfo(ListInfo[i]).DescE+#9+                    // è‹±èªå
+      PListInfo(ListInfo[i]).Maker+#9+                    // ãƒ¡ãƒ¼ã‚«ãƒ¼
+      PListInfo(ListInfo[i]).Year+#9+                     // è£½é€ å¹´
+      PListInfo(ListInfo[i]).CloneOf+#9+                  // ãƒã‚¹ã‚¿å
       PListInfo(ListInfo[i]).RomOf+#9+                    // RomOf
-      PListInfo(ListInfo[i]).SampleOf+#9+                 // ƒTƒ“ƒvƒ‹–¼
-      InttoStr(PListInfo(ListInfo[i]).MasterID)+#9+       // ƒ}ƒXƒ^‚ÌID
-      BoolToStr(PListInfo(ListInfo[i]).Master)+#9+        // ƒ}ƒXƒ^
-      BoolToStr(PListInfo(ListInfo[i]).Vector)+#9+        // ƒxƒNƒ^[
-      BoolToStr(PListInfo(ListInfo[i]).Lightgun)+#9+      // Œõüe
-      BoolToStr(PListInfo(ListInfo[i]).Analog)+#9+        // ƒAƒiƒƒO“ü—Í
-      BooltoStr(PListInfo(ListInfo[i]).Status)+#9+        // ƒXƒe[ƒ^ƒX Good=True
-      BooltoStr(PListInfo(ListInfo[i]).Vertical)+#9+      // c‰æ–Ê
-      InttoStr(PListInfo(ListInfo[i]).Channels)+#9+       // ƒTƒEƒ“ƒhƒ`ƒƒƒ“ƒlƒ‹”
+      PListInfo(ListInfo[i]).SampleOf+#9+                 // ã‚µãƒ³ãƒ—ãƒ«å
+      InttoStr(PListInfo(ListInfo[i]).MasterID)+#9+       // ãƒã‚¹ã‚¿ã®ID
+      BoolToStr(PListInfo(ListInfo[i]).Master)+#9+        // ãƒã‚¹ã‚¿
+      BoolToStr(PListInfo(ListInfo[i]).Vector)+#9+        // ãƒ™ã‚¯ã‚¿ãƒ¼
+      BoolToStr(PListInfo(ListInfo[i]).Lightgun)+#9+      // å…‰ç·šéŠƒ
+      BoolToStr(PListInfo(ListInfo[i]).Analog)+#9+        // ã‚¢ãƒŠãƒ­ã‚°å…¥åŠ›
+      BooltoStr(PListInfo(ListInfo[i]).Status)+#9+        // ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ Good=True
+      BooltoStr(PListInfo(ListInfo[i]).Vertical)+#9+      // ç¸¦ç”»é¢
+      InttoStr(PListInfo(ListInfo[i]).Channels)+#9+       // ã‚µã‚¦ãƒ³ãƒ‰ãƒãƒ£ãƒ³ãƒãƒ«æ•°
       PListInfo(ListInfo[i]).CPUs+#9+                     // CPUs
       PListInfo(ListInfo[i]).Sounds+#9+                   // Sound chips
-      PListInfo(ListInfo[i]).Screens+#9+                  // ‰æ–Êî•ñ
-      InttoStr(PListInfo(ListInfo[i]).NumScreens)+#9+     // ‰æ–Ê”
-      InttoStr(PListInfo(ListInfo[i]).Palettesize)+#9+    // F”
-      InttoStr(PListInfo(ListInfo[i]).ResX)+#9+           // ‰ğ‘œ“xX
-      InttoStr(PListInfo(ListInfo[i]).ResY)+#9+           // ‰ğ‘œ“xY
+      PListInfo(ListInfo[i]).Screens+#9+                  // ç”»é¢æƒ…å ±
+      InttoStr(PListInfo(ListInfo[i]).NumScreens)+#9+     // ç”»é¢æ•°
+      InttoStr(PListInfo(ListInfo[i]).Palettesize)+#9+    // è‰²æ•°
+      InttoStr(PListInfo(ListInfo[i]).ResX)+#9+           // è§£åƒåº¦X
+      InttoStr(PListInfo(ListInfo[i]).ResY)+#9+           // è§£åƒåº¦Y
 
-      InttoStr(Ord(PListInfo(ListInfo[i]).Color))+#9+     // FƒXƒe[ƒ^ƒX
-      InttoStr(Ord(PListInfo(ListInfo[i]).Sound))+#9+     // ‰¹ƒXƒe[ƒ^ƒX
-      InttoStr(Ord(PListInfo(ListInfo[i]).GFX))+#9+       // GFXƒXƒe[ƒ^ƒX
-      InttoStr(Ord(PListInfo(ListInfo[i]).Protect))+#9+   // ƒvƒƒeƒNƒgƒXƒe[ƒ^ƒX
-      InttoStr(Ord(PListInfo(ListInfo[i]).Cocktail))+#9+  // ƒJƒNƒeƒ‹ƒ‚[ƒhƒXƒe[ƒ^ƒX
-      InttoStr(Ord(PListInfo(ListInfo[i]).SaveState))+#9+ // ƒZ[ƒuƒXƒe[ƒg
-      PListInfo(ListInfo[i]).Source+#9+                   // ƒ\[ƒXƒtƒ@ƒCƒ‹
+      InttoStr(Ord(PListInfo(ListInfo[i]).Color))+#9+     // è‰²ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+      InttoStr(Ord(PListInfo(ListInfo[i]).Sound))+#9+     // éŸ³ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+      InttoStr(Ord(PListInfo(ListInfo[i]).GFX))+#9+       // GFXã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+      InttoStr(Ord(PListInfo(ListInfo[i]).Protect))+#9+   // ãƒ—ãƒ­ãƒ†ã‚¯ãƒˆã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+      InttoStr(Ord(PListInfo(ListInfo[i]).Cocktail))+#9+  // ã‚«ã‚¯ãƒ†ãƒ«ãƒ¢ãƒ¼ãƒ‰ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
+      InttoStr(Ord(PListInfo(ListInfo[i]).SaveState))+#9+ // ã‚»ãƒ¼ãƒ–ã‚¹ãƒ†ãƒ¼ãƒˆ
+      PListInfo(ListInfo[i]).Source+#9+                   // ã‚½ãƒ¼ã‚¹ãƒ•ã‚¡ã‚¤ãƒ«
       PListInfo(ListInfo[i]).CHD+#9+                      // CHD
-      BoolToStr(PListInfo(ListInfo[i]).CHDOnly)+#9+       // CHD‚Ì‚İ
-      BoolToStr(PListInfo(ListInfo[i]).CHDMerge)+#9+      // CHDƒ}[ƒWw’è‚ ‚è
-      BoolToStr(PListInfo(ListInfo[i]).LD)+#9+            // ƒŒ[ƒU[ƒfƒBƒXƒN
-      BoolToStr(PListInfo(ListInfo[i]).CHDNoDump)+#9+     // CHD–¢‹z‚¢o‚µ
-      BoolToStr(PListInfo(ListInfo[i]).isMechanical);     // ƒƒJƒjƒJƒ‹ƒQ[ƒ€
+      BoolToStr(PListInfo(ListInfo[i]).CHDOnly)+#9+       // CHDã®ã¿
+      BoolToStr(PListInfo(ListInfo[i]).CHDMerge)+#9+      // CHDãƒãƒ¼ã‚¸æŒ‡å®šã‚ã‚Š
+      BoolToStr(PListInfo(ListInfo[i]).LD)+#9+            // ãƒ¬ãƒ¼ã‚¶ãƒ¼ãƒ‡ã‚£ã‚¹ã‚¯
+      BoolToStr(PListInfo(ListInfo[i]).CHDNoDump)+#9+     // CHDæœªå¸ã„å‡ºã—
+      BoolToStr(PListInfo(ListInfo[i]).isMechanical);     // ãƒ¡ã‚«ãƒ‹ã‚«ãƒ«ã‚²ãƒ¼ãƒ 
       sltRes.Add(St);
   end;
 
@@ -1652,12 +1654,12 @@ begin
       ListInfo.Free;
       sltRes.Free;
 
-      Application.MessageBox('ƒŠƒ\[ƒXƒtƒ@ƒCƒ‹‘‚«‚İ¸”sB',APPNAME, MB_ICONSTOP);
+      Application.MessageBox('ãƒªã‚½ãƒ¼ã‚¹ãƒ•ã‚¡ã‚¤ãƒ«æ›¸ãè¾¼ã¿å¤±æ•—ã€‚',APPNAME, MB_ICONSTOP);
       exit;
     end;
   end;
 
-  // TList‚ÌŠe€–Ú‚Ìƒƒ‚ƒŠ‰ğ•ú
+  // TListã®å„é …ç›®ã®ãƒ¡ãƒ¢ãƒªè§£æ”¾
   for i:= 0 to ListInfo.Count-1 do
     dispose(PListInfo(ListInfo[i]));
 
@@ -1678,7 +1680,7 @@ end;
 
 
 //---------------------------------------------------
-// ‘SŠp”¼Šp•ÏŠ·
+// å…¨è§’åŠè§’å¤‰æ›
 function ZenToHan( fromText: String ): string;
 const
   Dis = $FEE0;

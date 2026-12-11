@@ -656,7 +656,7 @@ begin
 
   SubList:=TList.Create;
 
-  searchWord:= Trim(searchWord);
+  searchWord:= LowerCase(Trim(searchWord));
 
   // SLName で検索
   for j := 0 to softlistData2.Count-1 do
@@ -781,23 +781,25 @@ end;
 procedure TfrmSoftwareList.ListView1Data(Sender: TObject; Item: TListItem);
 var
   i:integer;
+  rec: PSoftware;
 begin
 
   i:=Item.Index;
+  rec := PSoftware(SubList[i]);
 
   if lang='ja' then
   begin
 
-    Item.Caption := PSoftware(SubList[i]).alt;
+    Item.Caption := rec.alt;
 
   end
   else
-    Item.Caption := PSoftware(SubList[i]).desc;
+    Item.Caption := rec.desc;
 
-  Item.SubItems.Add(PSoftware(SubList[i]).name);
-  Item.SubItems.Add(PSoftware(SubList[i]).publisher);
-  Item.SubItems.Add(PSoftware(SubList[i]).year);
-  Item.SubItems.Add(PSoftware(SubList[i]).cloneof);
+  Item.SubItems.Add(rec.name);
+  Item.SubItems.Add(rec.publisher);
+  Item.SubItems.Add(rec.year);
+  Item.SubItems.Add(rec.cloneof);
 
 end;
 
@@ -817,10 +819,10 @@ begin
 
   if (Find = ifExactString) or (Find = ifPartialString) then
   begin
-    repeat
 
+    repeat
       // 一番下まで行ったら先頭から検索を続ける
-      if (i = SubList.Count-1) then
+      if (i = SubList.Count) then
         if Wrap then i := 0 else Exit;
 
       if lang='ja' then
@@ -835,7 +837,6 @@ begin
     if Found then Index := i;
 
   end;
-
 
 end;
 

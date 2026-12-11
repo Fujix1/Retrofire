@@ -12,20 +12,18 @@ object Form5: TForm5
   Font.Height = -12
   Font.Name = 'Tahoma'
   Font.Style = []
-  OldCreateOrder = False
   Position = poDefault
   Scaled = False
   OnCreate = FormCreate
   OnMouseUp = FormMouseUp
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 14
   object Label4: TLabel
     Left = 46
     Top = 299
-    Width = 95
+    Width = 94
     Height = 15
-    Caption = '2004-2023 '#169' Fujix'
+    Caption = '2004-2026 '#169' Fujix'
     Color = clBlack
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clBlack
@@ -39,10 +37,10 @@ object Form5: TForm5
   end
   object Label7: TLabel
     Left = 46
-    Top = 322
-    Width = 292
+    Top = 320
+    Width = 291
     Height = 15
-    Caption = 'Graphics32 '#169' 2000-2022 Alex Denisov and Contributors'
+    Caption = 'Graphics32 '#169' 2000-2025 Alex Denisov and Contributors'
     Color = clBlack
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clBlack

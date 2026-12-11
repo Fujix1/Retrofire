@@ -15,8 +15,6 @@
 486ccv	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 486igb21	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 486wb6a3	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-4d20	sgi_mips
-4d25	sgi_mips
 4dmshl3g	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 4dmuhl3s	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 4nd04a	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -24,27 +22,26 @@ a1000	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_d
 a1000n	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amiga_a1000
 a1200	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amigaaga_flop	amigaecs_flop	amiga_hdd
 a1200n	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amigaaga_flop	amigaecs_flop	amiga_hdd
-a1200xl	a800_flop	a800	a800_cass	xegs
-a130xe	a800_flop	a800	a800_cass	xegs
+a1200xl	a800_flop	a800_cass	a800	xegs
+a130xe	a800_flop	a800_cass	a800	xegs
 a2000	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos
 a2000n	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos
 a2600	a2600	a2600_cass
 a2600p	a2600	a2600_cass
 a3000	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amiga_a3000	amigaecs_flop
 a3000n	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amiga_a3000	amigaecs_flop
-a400	a800_flop	a800	a800_cass	xegs
+a400	a800_flop	a800_cass	a800	xegs
 a4000	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amigaaga_flop	amigaecs_flop	amiga_hdd
 a400030	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amigaaga_flop	amigaecs_flop	amiga_hdd
 a400030n	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amigaaga_flop	amigaecs_flop	amiga_hdd
 a4000n	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amigaaga_flop	amigaecs_flop	amiga_hdd
 a4000t	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amigaaga_flop	amigaecs_flop	amiga_hdd
 a4000tn	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amigaaga_flop	amigaecs_flop	amiga_hdd
-a400pal	a800_flop	a800	a800_cass	xegs
+a400pal	a800_flop	a800_cass	a800	xegs
 a433cc	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 a486ap4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 a486isa	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 a486sio	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-a486sp3	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 a486sp3g	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 a486sv1	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 a486sv2	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -57,18 +54,19 @@ a5200	a5200
 a5200a	a5200
 a600	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amigaecs_flop	amiga_hdd
 a600n	amiga_workbench	amiga_hardware	amiga_apps	amiga_flop	amigaocs_flop	amiga_demos	amigaecs_flop	amiga_hdd
-a600xl	a800_flop	a800	a800_cass	xegs
-a65xe	a800_flop	a800	a800_cass	xegs
-a65xea	a800_flop	a800	a800_cass	xegs
+a600xl	a800_flop	a800_cass	a800	xegs
+a65xe	a800_flop	a800_cass	a800	xegs
+a65xea	a800_flop	a800_cass	a800	xegs
 a7800	a7800
 a7800p	a7800
-a800	a800_flop	a800	a800_cass	xegs
-a800pal	a800_flop	a800	a800_cass	xegs
-a800xe	a800_flop	a800	a800_cass	xegs
-a800xl	a800_flop	a800	a800_cass	xegs
-a800xlp	a800_flop	a800	a800_cass	xegs
+a800	a800_flop	a800_cass	a800	xegs
+a800pal	a800_flop	a800_cass	a800	xegs
+a800xe	a800_flop	a800_cass	a800	xegs
+a800xl	a800_flop	a800_cass	a800	xegs
+a800xlp	a800_flop	a800_cass	a800	xegs
 aa3000	archimedes	archimedes_hdd	archimedes_rom
 aa3010	archimedes	archimedes_hdd	archimedes_rom
+aa3010_de	archimedes	archimedes_hdd	archimedes_rom
 aa3020	archimedes	archimedes_hdd	archimedes_rom
 aa305	archimedes	archimedes_hdd	archimedes_rom
 aa310	archimedes	archimedes_hdd	archimedes_rom
@@ -78,7 +76,6 @@ aa4101	archimedes	archimedes_hdd	archimedes_rom
 aa4201	archimedes	archimedes_hdd	archimedes_rom
 aa440	archimedes	archimedes_hdd	archimedes_rom
 aa4401	archimedes	archimedes_hdd	archimedes_rom
-aa486s	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 aa500	archimedes	archimedes_hdd	archimedes_rom
 aa5000	archimedes	archimedes_hdd	archimedes_rom
 aa5000a	archimedes	archimedes_hdd	archimedes_rom
@@ -90,7 +87,7 @@ abah4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 abav4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 abax4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 abc110	bbc_cass	bbc_rom	bbc_flop_z80	bbcb_flop	bbcb_flop_orig	bbc_hdd
-abc1600	abc1600_flop
+abc1600	abc1600_flop	abc1600_hdd
 abc310	bbc_cass	bbc_rom	bbc_flop_80186	ibm5150	bbcb_flop	bbcb_flop_orig	bbc_hdd
 abc80	abc80_cass	abc80_flop	abc80_rom
 abc800c	abc830_flop	abc832_flop	abc838_flop	abc800_hdd
@@ -98,9 +95,6 @@ abc800m	abc830_flop	abc832_flop	abc838_flop	abc800_hdd
 abc802	abc830_flop	abc832_flop	abc838_flop	abc800_hdd
 abc806	abc830_flop	abc832_flop	abc838_flop	abc800_hdd	abc806_flop
 abpb4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-abpi4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-abpm4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-abpv4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 abpw4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ace100	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	apple2_cass
 ace1000	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	apple2_cass
@@ -112,7 +106,7 @@ acrnsys3_6809	acrnsys_flop
 acrnsys4	acrnsys_flop	acrnsys_rom
 acrnsys5	acrnsys_flop	acrnsys_rom
 acw443	bbc_cass	bbc_rom	bbc_flop_32016	bbcb_flop	bbcb_flop_orig	bbc_hdd	bbc_flop_32016
-adam	coleco	adam_cart	adam_cass	adam_flop
+adam	coleco	coleco_homebrew	adam_cart	adam_cass	adam_flop
 advision	advision
 advsnha	arcadia
 aes	neogeo
@@ -139,6 +133,7 @@ alphatro	alphatro_flop	alphatro_cass	alphatro_cart
 alphatrob	alphatro_flop	alphatro_cass	alphatro_cart
 alphatron	alphatro_flop	alphatro_cass	alphatro_cart
 altos5	altos5
+altos586	altos586
 altos8600	altos8600
 am100	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	apple2_cass
 am4	archimedes	archimedes_hdd	archimedes_rom
@@ -154,7 +149,6 @@ amisvvlb3	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ampro	ampro
 anakonda	special_cass
 anch386s	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-aoap43	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 aovi15g	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 apc	apc
 apexc	apexc_cyl
@@ -203,6 +197,7 @@ apxenls3	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 apxenp2	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 apxlsam	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 aquarius	aquarius_cart	aquarius_cass
+aquarius_ar	aquarius_cart	aquarius_cass
 aquarius2	aquarius_cart	aquarius_cass
 aquariusp	aquarius_cart	aquarius_cass
 ar140	archimedes	archimedes_hdd	archimedes_rom
@@ -230,8 +225,6 @@ ataripc3	ibm5150
 ataripc4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ataripc5	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 atc1415	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-atc1425a	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-atc1425b	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 atm	spectrum_cass
 atmtb2	spectrum_cass
 atmtb2plus	spectrum_cass
@@ -243,6 +236,7 @@ atturbo	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 aubam12s2	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 aussieby	aussiebyte
 autoc15	bbcm_flop	bbcb_flop	bbcb_flop_orig	bbc_rom	bbc_hdd	bbcmc_flop	pro128s_flop
+auvip800	ibm5150
 ax150	msx1_cass	msx1_cart
 ax170	msx1_cass	msx1_cart
 ax200	msx1_cass	msx1_cart
@@ -251,7 +245,7 @@ ax230	msx1_cass	msx1_cart
 ax350	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 ax350ii	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 ax350iif	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
-ax370	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+ax370	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 ax500	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 b128	cbm2_cart	cbm2_flop
 b128hp	cbm2_cart	cbm2_flop
@@ -286,7 +280,7 @@ beena	sega_beena_cart
 bestzx	spectrum_cass
 bi025c	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 bigboard	xerox820
-bit90	coleco
+bit90	coleco	coleco_homebrew
 bk0010	bk0010
 bk001001	bk0010
 bk0010fd	bk0010
@@ -296,6 +290,10 @@ bk8t	korvet_flop
 bkrankp	bkrankp_cart
 blitzs	spectrum_cass
 bluenote	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+bmjr	bmjr_cass
+bml3	bml3_cass
+bml3mk2	bml3_cass
+bml3mk5	bml3_cass
 bndarc	arcadia
 bruc100	msx1_cass
 bruc100a	msx1_cass	msx1_cart
@@ -356,6 +354,7 @@ canonv20s	msx1_cass	msx1_cart
 canonv25	msx2_cass	msx1_cass	msx2_cart	msx1_cart
 canonv30f	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 canonv8	msx1_cass	msx1_cart
+carbeena	carbeena_cart
 carmarty	fmtowns_flop_orig	fmtowns_flop_cracked	fmtowns_flop_misc	fmtowns_cd
 casiorom	casio_rompack
 casloopy	casloopy
@@ -416,14 +415,15 @@ cfa3000bp	bbc_rom	bbc_hdd
 cgenie	cgenie_cass
 cgenienz	cgenie_cass
 ch48633c	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-ch486spm	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ch491e	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ch4slez1	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-ch4spi	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+chalgear	challenge_gear_cart
+champ2	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 channelf	channelf
 channlf2	channelf
 chesskng	chessking_cart
 chessmstdm	chessmstdm
+chloe	spectrum_cass	timex_cass
 chn333sc	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 cip01	spectrum_cass
 cip03	spectrum_cass
@@ -436,18 +436,14 @@ cmpa286	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 cobra80	spectrum_cass
 cobrasp	spectrum_cass
 coco	coco_cart	coco_flop	dragon_cart
-coco2	coco_cart	coco_flop	dragon_cart
 coco2b	coco_cart	coco_flop	dragon_cart
 coco2bh	coco_cart	coco_flop	dragon_cart
-coco2h	coco_cart	coco_flop	dragon_cart
 coco3	coco_cart	coco_flop
 coco3h	coco_cart	coco_flop
 coco3p	coco_cart	coco_flop
-cocoe	coco_cart	coco_flop	dragon_cart
-cocoeh	coco_cart	coco_flop	dragon_cart
 cocoh	coco_cart	coco_flop	dragon_cart
-coleco	coleco
-colecop	coleco
+coleco	coleco	coleco_homebrew
+colecop	coleco	coleco_homebrew
 compani1	spectrum_cass
 compc1	ibm5150
 compc10	ibm5150
@@ -463,9 +459,12 @@ comt486	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 comx35n	comx35_flop
 comx35p	comx35_flop
 conc	conchess
+conca	conchess
+concams	conchess
 concams5	conchess
-concams8	conchess
 concgla	conchess
+concglap	conchess
+concglapa	conchess
 concvicp	conchess
 copera	copera
 coppc21	ibm5150
@@ -500,11 +499,14 @@ crisscrs	guab
 crvisio2	crvision
 crvisioj	crvision
 crvision	crvision
+cs113	mpf1_rom
 cs8230	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 csl286	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ct386sx	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ct486	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ctcc386mx	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+ctvboy	ctvboy
+cubieboard4	cubieboard4
 cx3000tc	cx3000tc
 cx5f	msx1_cass	msx1_cart
 cx5f1	msx1_cass	msx1_cart
@@ -514,7 +516,8 @@ cx5mu	msx1_cass	msx1_cart
 cx7128	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx_yamaha_minicart
 cx7m128	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx_yamaha_minicart
 cxsxd	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-czz50	coleco
+cz1	cz1_cart
+czz50	coleco	coleco_homebrew
 d64plus	dragon_cart	dragon_cass	dragon_flop	coco_cart	dragon_flex	dragon_os9
 d6800	chip8_quik
 dai	dai_cass
@@ -526,7 +529,7 @@ dcdev	dc
 dceu	dc
 dcjp	dc
 dctream	dc
-ddrfammt	ekara_japan_p
+ddrfammt	ekara_cart
 ddrsn2a	kpython2
 ddrsn2aa	kpython2
 ddrsn2j	kpython2
@@ -556,9 +559,11 @@ didj	leapfrog_didj_cart
 digiblst	digiblast_cart
 digilog320	digilog320
 dim68k	dim68k
-dina	coleco
+dina	coleco	coleco_homebrew
 discmate	bbcm_cart	bbc_rom	bbc_hdd
 discmon	bbcm_cart	bbc_rom	bbc_hdd
+dks7000c	easy_karaoke_cart
+dks7000p	easy_karaoke_cart
 dmv	dmv
 dn3000	apollo_ctape
 dn3000_19i	apollo_ctape
@@ -630,13 +635,13 @@ ehx20	hx20_rom	epson_cpm
 ehx20e	hx20_rom	epson_cpm
 einst256	einstein	einstein_rom
 einstein	einstein	einstein_rom
-ekara	ekara_us	ekara_pal	ekara_japan	ekara_japan_g	ekara_japan_p	ekara_japan_s	ekara_japan_m	ekara_japan_d	ekara_japan_en	ekara_japan_sp	ekara_japan_web	ekara_japan_a	ekara_japan_gk	ekara_japan_bh	ekara_japan_ac
-ekaraa	ekara_us	ekara_pal	ekara_japan	ekara_japan_g	ekara_japan_p	ekara_japan_s	ekara_japan_m	ekara_japan_d	ekara_japan_en	ekara_japan_sp	ekara_japan_web	ekara_japan_a	ekara_japan_gk	ekara_japan_bh	ekara_japan_ac
-ekarag	ekara_us	ekara_pal	ekara_japan	ekara_japan_g	ekara_japan_p	ekara_japan_s	ekara_japan_m	ekara_japan_d	ekara_japan_en	ekara_japan_sp	ekara_japan_web	ekara_japan_a	ekara_japan_gk	ekara_japan_bh	ekara_japan_ac
-ekaraj	ekara_us	ekara_pal	ekara_japan	ekara_japan_g	ekara_japan_p	ekara_japan_s	ekara_japan_m	ekara_japan_d	ekara_japan_en	ekara_japan_sp	ekara_japan_web	ekara_japan_a	ekara_japan_gk	ekara_japan_bh	ekara_japan_ac
-ekaramix	ekara_us	ekara_pal	ekara_japan	ekara_japan_g	ekara_japan_p	ekara_japan_s	ekara_japan_m	ekara_japan_d	ekara_japan_en	ekara_japan_sp	ekara_japan_web	ekara_japan_a	ekara_japan_gk	ekara_japan_bh	ekara_japan_ac
-ekaraphs	ekara_us	ekara_pal	ekara_japan	ekara_japan_g	ekara_japan_p	ekara_japan_s	ekara_japan_m	ekara_japan_d	ekara_japan_en	ekara_japan_sp	ekara_japan_web	ekara_japan_a	ekara_japan_gk	ekara_japan_bh	ekara_japan_ac
-ekaras	ekara_us	ekara_pal	ekara_japan	ekara_japan_g	ekara_japan_p	ekara_japan_s	ekara_japan_m	ekara_japan_d	ekara_japan_en	ekara_japan_sp	ekara_japan_web	ekara_japan_a	ekara_japan_gk	ekara_japan_bh	ekara_japan_ac
+ekara	ekara_cart
+ekaraa	ekara_cart
+ekarag	ekara_cart
+ekaraj	ekara_cart
+ekaramix	ekara_cart
+ekaraphs	ekara_cart
+ekaras	ekara_cart
 ekusera	arcadia
 elanht286	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 electron	electron_cass	bbc_cass	electron_cart	electron_flop	electron_rom
@@ -651,7 +656,7 @@ eltp9	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 elwro800	spectrum_cass
 ep128	ep64_cart	ep64_cass	ep64_flop
 ep64	ep64_cart	ep64_cass	ep64_flop
-epitch	ekara_us	ekara_pal	ekara_japan	ekara_japan_g	ekara_japan_p	ekara_japan_s	ekara_japan_m	ekara_japan_d	ekara_japan_en	ekara_japan_sp	ekara_japan_web	ekara_japan_a	ekara_japan_gk	ekara_japan_bh	ekara_japan_ac
+epitch	ekara_cart
 eppc	ibm5150
 epsax	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 epsax2e	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -672,11 +677,11 @@ expert10	msx1_cass	msx1_cart
 expert11	msx1_cass	msx1_cart
 expert13	msx1_cass	msx1_cart
 expert20	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
-expert3i	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
-expert3t	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
-expertac	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+expert3i	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+expert3t	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+expertac	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
 expertdp	msx1_cass	msx1_cart	msx1_flop
-expertdx	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+expertdx	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
 expertpl	msx1_cass	msx1_cart
 f1392	vc4000
 f4dxluc4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -694,18 +699,24 @@ feag2100	fidel_scc
 feag2100a	fidel_scc
 feagv10	fidel_scc
 feagv11	fidel_scc
-feagv2	fidel_scc
-feagv3	fidel_scc
+feagv4	fidel_scc
+feagv4a	fidel_scc
 feagv5	fidel_scc
 feagv7	fidel_scc
 feagv7a	fidel_scc
+feagv7b	fidel_scc
+feagv7c	fidel_scc
 feagv9	fidel_scc
+feagv9a	fidel_scc
+feagv9b	fidel_scc
+feagv9c	fidel_scc
 feas	fidel_scc
 feasbu	fidel_scc
 feasbua	fidel_scc
 feasgla	fidel_scc
 feasglaa	fidel_scc
 feasglab	fidel_scc
+feasx	fidel_scc
 feleg	fidel_scc
 felega	fidel_scc
 felega1	fidel_scc
@@ -740,10 +751,17 @@ fmtownsux	fmtowns_flop_orig	fmtowns_flop_cracked	fmtowns_flop_misc	fmtowns_cd
 fmtownsv03	fmtowns_flop_orig	fmtowns_flop_cracked	fmtowns_flop_misc	fmtowns_cd
 fmx	msx1_cass	msx1_cart
 fnvision	crvision
+fp1000	fp1100_cass
+fp1100	fp1100_cass
 fpc500	msx1_cass	msx1_cart
 fpc900	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 fpres	fidel_scc
+fpresa	fidel_scc
+fpresb	fidel_scc
 fpresbu	fidel_scc
+fpresc	fidel_scc
+fpresd	fidel_scc
+fprese	fidel_scc
 fpresgla	fidel_scc
 fraking	ibm5150
 frx386c	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -761,13 +779,13 @@ fsa1	msx2_cass	msx1_cass	msx2_cart	msx1_cart
 fsa1a	msx2_cass	msx1_cass	msx2_cart	msx1_cart
 fsa1f	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 fsa1fm	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
-fsa1fx	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
-fsa1gt	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msxr_flop	msx2p_flop	msx2_flop	msx1_flop
+fsa1fx	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+fsa1gt	msxr_cart	msx2p_cart	msx2_cart	msx1_cart	msxr_flop	msx2p_flop	msx2_flop	msx1_flop
 fsa1mk2	msx2_cass	msx1_cass	msx2_cart	msx1_cart
-fsa1st	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msxr_flop	msx2p_flop	msx2_flop	msx1_flop
-fsa1wsx	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
-fsa1wx	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
-fsa1wxa	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+fsa1st	msxr_cart	msx2p_cart	msx2_cart	msx1_cart	msxr_flop	msx2p_flop	msx2_flop	msx1_flop
+fsa1wsx	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+fsa1wx	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+fsa1wxa	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
 fscc12	fidel_scc
 fscc12a	fidel_scc
 fscc6	fidel_sc6
@@ -777,7 +795,6 @@ fscc9c	fidel_scc
 fscc9ps	fidel_scc
 fspc800	msx1_cass	msx1_cart
 fstm1	msx2_cass	msx1_cass	msx2_cart	msx1_cart
-ft486f55	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ftsserv	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 fu340	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ga486am	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -861,6 +878,7 @@ guab	guab
 gwnf	gl6000sl	misterx	gl2000
 gx4000	gx4000
 h21	h21
+h88	h88_cass
 hanihac	arcadia
 hb10	msx1_cass	msx1_cart
 hb101	msx1_cass	msx1_cart
@@ -881,8 +899,8 @@ hb8000	msx1_cass	msx1_cart
 hbf1	msx2_cass	msx1_cass	msx2_cart	msx1_cart
 hbf1ii	msx2_cass	msx1_cass	msx2_cart	msx1_cart
 hbf1xd	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
-hbf1xdj	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
-hbf1xv	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+hbf1xdj	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+hbf1xv	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
 hbf5	msx2_cass	msx1_cass	msx2_cart	msx1_cart
 hbf500	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 hbf500_2	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
@@ -916,6 +934,7 @@ hec2mdhrx	interact
 hec2mx40	interact
 hec2mx80	interact
 hector1	interact
+hikara	hikara
 hisaturn	saturn	sat_cart
 hkc8800a	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	apple2_cass
 hmg1292	vc4000
@@ -935,12 +954,16 @@ hp86b	hp86_rom
 hp86b_001	hp86_rom
 hp86b_004	hp86_rom
 hp9808a	hp_ipc	hp_ipc_rom
+hp9816a	hp98x6_rom
 hp9825a	hp9825_rom
 hp9825b	hp9825_rom
 hp9825t	hp9825_rom
+hp9826a	hp98x6_rom
 hp9831	hp9831_rom
 hp9835a	hp9835a_rom
 hp9835b	hp9835a_rom
+hp9836a	hp98x6_rom
+hp9836c	hp98x6_rom
 hp9845a	hp9845a_rom
 hp9845b	hp9845b_rom
 hp9845b_de	hp9845b_rom
@@ -987,6 +1010,8 @@ hx34	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 hx51i	msx1_cass	msx1_cart
 hyo88t	ibm5150
 hyprscan	hyperscan	hyperscan_card
+hyu16t	ibm5150
+hyu16te	ibm5150
 i7000	i7000_card
 i8530286	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 i8530h31	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -1078,20 +1103,21 @@ jak_sith	jakks_gamekey_sw
 jak_sithp	jakks_gamekey_sw
 jak_spdm	jakks_gamekey_mv
 jak_swot	jakks_gamekey_sw
-jakms41	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+jaminator	jaminator
 jb3000	jb3000_flop
 jet	spectrum_cass
 jopac	videopac
-jpopira	jpopira_jp	ekara_japan_sp
+jpopira	ekara_cart
 juicebox	juicebox
 juko8	ibm5150
 juku	juku
 jupace	jupace_cass	jupace_snap
 jvchc7gb	msx1_cass	msx1_cart
 jwj403tg	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-jwj446a	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+k28	k28
 k286i	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-k28m2	k28m2
+karams	easy_karaoke_cart
+karamsg	easy_karaoke_cart
 kay1024	spectrum_cass
 kaypro1	kaypro
 kaypro10	kaypro
@@ -1115,6 +1141,7 @@ kc85_5	kc_cart	kc_flop	kc_cass
 kccomp	cpc_cass	cpc_flop
 kharkovsky	special_cass
 kim1	kim1_cass
+kisssite	kisssite_cd
 kma202f	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 kma300g	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 kmc5000	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
@@ -1153,6 +1180,7 @@ lasr2001	crvision	laser2001_cart	laser2001_flop
 lbpc	ibm5150
 leapexpr	leapster_explorer_cart
 leappad	leapfrog_leappad_cart
+leappadmic	leapfrog_leappad_cart
 leapster	leapster
 leapster2	leapster
 leapsterlmx	leapster
@@ -1167,8 +1195,8 @@ lisa210	lisa
 lk3000	lk3000
 lm103s	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 lnsy1392	vc4000
+lnux4004	lnux4004
 lnw80	trs80_cass	trs80_quik	trs80_flop
-ls486e	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 lsucm486v30	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ltleappad	leapfrog_ltleappad_cart
 ltmpbp	bbc_cass	bbc_rom	bbcb_flop	bbcb_flop_orig	bbc_hdd
@@ -1187,6 +1215,7 @@ m20	m20
 m21	ibm5150	m24
 m24	ibm5150	m24
 m240	ibm5150	m24
+m250e	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 m290	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 m40	m20
 m44	m20
@@ -1195,46 +1224,62 @@ m55hipl	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 m5p	m5_cart	m5_cass
 m5p_brno	m5_cart	m5_cass	m5_flop
 m86rk	mikrosha_cass	mikrosha_cart
-mac128k	mac_flop	mac_hdd
-mac2fdhd	mac_hdd	mac_flop	mac_hdflop
-mac512k	mac_flop	mac_hdd
-mac512ke	mac_flop	mac_hdd
-maccclas	mac_hdd	mac_hdflop
-macclas2	mac_hdd	mac_hdflop
-macclasc	mac_flop	mac_hdd	mac_hdflop
-macii	mac_hdd	mac_flop
-maciici	mac_hdflop	mac_hdd	mac_flop
-maciicx	mac_hdd	mac_flop	mac_hdflop
-maciifx	mac_hdflop	mac_hdd	mac_flop
-maciihmu	mac_hdd	mac_flop
-maciisi	mac_hdflop	mac_hdd	mac_flop
-maciivi	mac_hdd	mac_hdflop
-maciivx	mac_hdd	mac_hdflop
-maciix	mac_hdd	mac_flop	mac_hdflop
-maclc	mac_hdd	mac_hdflop
-maclc2	mac_hdd	mac_hdflop
-maclc3	mac_hdd	mac_hdflop
-maclc520	mac_hdd	mac_hdflop
-macpb100	mac_flop	mac_hdflop	mac_hdd
-macpb140	mac_flop	mac_hdflop	mac_hdd
-macpb145	mac_flop	mac_hdflop	mac_hdd
-macpb145b	mac_flop	mac_hdflop	mac_hdd
-macpb160	mac_flop	mac_hdd
-macpb170	mac_flop	mac_hdflop	mac_hdd
-macpb180	mac_flop	mac_hdd
-macpb180c	mac_flop	mac_hdd
-macpd210	mac_flop	mac_hdd
-macplus	mac_flop	mac_hdd
-macprtb	mac_flop	mac_hdflop	mac_hdd
-macqd700	mac_hdd	mac_flop	mac_hdflop
-macse	mac_flop	mac_hdd
-macse30	mac_hdd	mac_flop	mac_hdflop
-macsefd	mac_flop	mac_hdd	mac_hdflop
+mac128k	mac_flop_orig	mac_flop_clcracked	mac_flop
+mac2fdhd	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+mac512k	mac_flop_orig	mac_flop_clcracked	mac_flop
+mac512ke	mac_flop_orig	mac_flop_clcracked	mac_flop
+maccclas	mac_hdd	mac_cdrom	mac_hdflop
+macclas2	mac_hdd	mac_cdrom	mac_hdflop
+macclasc	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdd	mac_cdrom	mac_hdflop
+macct610	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+macct650	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+macii	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop
+maciici	mac_hdflop	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop
+maciicx	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+maciifx	mac_hdd	mac_cdrom	mac_hdflop	mac_flop_orig	mac_flop_clcracked	mac_flop
+maciihmu	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop
+maciisi	mac_hdflop	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop
+maciivi	mac_hdd	mac_cdrom	mac_hdflop
+maciivx	mac_hdd	mac_cdrom	mac_hdflop
+maciix	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+maclc	mac_hdd	mac_cdrom	mac_hdflop
+maclc2	mac_hdd	mac_cdrom	mac_hdflop
+maclc3	mac_hdd	mac_cdrom	mac_hdflop
+maclc3p	mac_hdd	mac_cdrom	mac_hdflop
+maclc475	mac_hdd	mac_cdrom
+maclc520	mac_hdd	mac_cdrom	mac_hdflop
+maclc550	mac_hdd	mac_cdrom	mac_hdflop
+maclc575	mac_hdd	mac_cdrom
+maclc580	mac_hdd	mac_cdrom
+macpb100	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop	mac_hdd
+macpb140	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop	mac_hdd
+macpb145	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop	mac_hdd
+macpb145b	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop	mac_hdd
+macpb160	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdd
+macpb170	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop	mac_hdd
+macpb180	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdd
+macpb180c	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdd
+macpd210	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdd
+macplus	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdd	mac_cdrom
+macprtb	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop	mac_hdd
+macqd605	mac_hdd	mac_cdrom
+macqd610	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+macqd630	mac_hdd	mac_cdrom
+macqd650	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+macqd700	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+macqd800	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+macqd900	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+macqd950	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+macse	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdd	mac_cdrom
+macse30	mac_hdd	mac_cdrom	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop
+macsefd	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdd	mac_cdrom	mac_hdflop
+mactv	mac_hdd	mac_cdrom	mac_hdflop
 macxl	lisa
 magb233	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 magb236	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 magic6	spectrum_cass
 manager	crvision	laser2001_cart	laser2001_flop
+map1010	phc25_cass
 mat286	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 mato	pmd85_cass
 maxxi	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	apple2_cass
@@ -1274,6 +1319,7 @@ mbh25	msx1_cass	msx1_cart
 mbh3	msx2_cass	msx1_cass	msx2_cart	msx1_cart
 mbh50	msx1_cass	msx1_cart
 mbh70	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
+mbs1	bml3_cass
 mc10	mc10
 mc1000	mc1000_cass
 mc1502	mc1502_flop
@@ -1312,6 +1358,7 @@ meritum1	trs80_quik
 meritum2	trs80_quik
 mfleappad	leapfrog_mfleappad_cart
 micral45	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+microbx2	microbox2_flop
 microeng	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	apple2_cass
 micron	mt65_rom	mt65_cass	mt65_snap
 microvsn	microvision
@@ -1324,7 +1371,7 @@ mini5sx	bungo_flop
 miniscc	fidel_msc
 miniscco	fidel_msc
 minisys2k	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-misterx	pc1000	misterx
+misterx	misterx	pc1000
 mistrum	spectrum_cass
 mk14	mk14_quik
 mk14vdu	mk14_quik
@@ -1343,15 +1390,20 @@ mlg3	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 mlg30	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 mlg30_2	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 mm1	mephisto_mm1
-mm1b	mephisto_mm1
+mm1a	mephisto_mm1
+mm1m4	mm1_flop
+mm1m4g	mm1_flop
 mm1m6	mm1_flop
+mm1m6g	mm1_flop
 mm1m7	mm1_flop
+mm1m7g	mm1_flop
 mm2	mephisto_mm2
 mm2a	mephisto_mm2
 mm2b	mephisto_mm2
 mm2c	mephisto_mm2
 mm2d	mephisto_mm2
 mm2e	mephisto_mm2
+mm2m35d	mm2_flop
 mm4	mephisto_mm4
 mm4a	mephisto_mm4
 mm4b	mephisto_mm4
@@ -1370,9 +1422,11 @@ mo6	mo6_cass	mo6_flop	mo5_cart	mo5_cass	mo5_flop	mo5_qd
 mobigo	mobigo_cart
 mobigo2	mobigo_cart
 mobigos	mobigo_cart
+mojmikro	xerox820
 mokp386	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 mokp386sx	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 mom3v3	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+monkeyjmp	cubieboard4
 monkmonk	bingobear
 mononcol	monon_color
 mpc10	msx1_cass	msx1_cart
@@ -1389,7 +1443,10 @@ mpc64	msx1_cass	msx1_cart
 mpc800	bbc_flop_6502	bbc_cass	bbcm_flop	bbcm_cart	bbcb_flop	bbcb_flop_orig	bbc_rom	bbc_hdd
 mpc900	bbc_flop_6502	bbc_cass	bbcm_flop	bbcm_cart	bbcb_flop	bbcb_flop_orig	bbc_rom	bbc_hdd
 mpc900gx	bbc_flop_6502	bbc_cass	bbcm_flop	bbcm_cart	bbcb_flop	bbcb_flop_orig	bbc_rom	bbc_hdd
+mpf1	mpf1_rom
 mpf1_88	mpf1_rom
+mpf1b	mpf1_rom
+mpf1p	mpf1_rom
 mprof3	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc
 mpt02	studio2
 mpt02h	studio2
@@ -1405,10 +1462,10 @@ ms4125	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ms4132	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ms4134	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ms4138	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-ms4144	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ms4145	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 msm3	coco_cart	coco_flop
 mt65	mt65_rom	mt65_cass	mt65_snap
+mt80z	mpf1_rom
 mtc9016	studio2
 mtu130	mtu130_flop
 mtx500	mtx_cass	mtx_flop	mtx_cart	mtx_hdd	mtx_rom
@@ -1421,6 +1478,7 @@ mx1600	coco_cart	coco_flop	dragon_cart
 mx64	msx1_cass	msx1_cart
 mx83c305	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 myvision	myvision
+mz1	cz1_cart
 mz1500	mz800_cass
 mz2000	mz2000_flop	mz2000_cass	mz2200_cass
 mz2200	mz2000_flop	mz2000_cass	mz2200_cass
@@ -1432,10 +1490,13 @@ mz800	mz800_cass
 mz80b	mz2000_flop	mz2000_cass	mz2200_cass
 n501	nuon
 n64	n64
+n64_lodgenet	n64_lodgenet
 n64dd	n64	n64dd
+n64pal	n64
 n8810m15	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 n8810m16c	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 n8810m16v	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+n8810m20	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 n8810m30	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 n8810m55	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 nascom1	nascom_snap
@@ -1445,6 +1506,7 @@ nat48pv	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ncr3302	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ncr3433	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ncrpc4i	ibm5150
+ncrpc6	ibm5150
 ncrpc8	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 neat	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 necapciv	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -1489,6 +1551,12 @@ nms9100	ibm5150
 npc8300	pc8201
 nshrz	horizon
 nshrz2mhz	horizon
+nws1580	sony_news
+nws3260	sony_news
+nws3410	sony_news
+nws3720	sony_news
+nws3860	sony_news
+nws5000x	sony_news
 o286foxii	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 oc2000	vc4000
 ocfoxm	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -1501,6 +1569,7 @@ ocjagv	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ocpanii	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 octekg2	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 octopus	octopus
+ocxt286	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 odyssey2	videopac
 odyssey3	videopac
 olim203	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -1515,7 +1584,7 @@ omv1000	sg1000
 omv2000	sg1000
 ondrat	ondra
 ondrav	ondra
-onyx	coleco
+onyx	coleco	coleco_homebrew
 op386wb	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 op82c283	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 op82c291	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -1527,7 +1596,7 @@ opti495xlc	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 orao	orao
 orao103	orao
 orbituvi	arcadia
-ordisava	pc1000	misterx
+ordisava	misterx	pc1000
 oric1	oric1_cass
 orica	oric1_cass
 orion128	orion_cass	orion_flop	orion_cart
@@ -1552,7 +1621,8 @@ pasogo	pasogo
 pasopia	pasopia_cass
 pb2000c	pb2000c
 pc	ibm5150	ibm5150_hdd
-pc1000	pc1000	misterx
+pc_h98s	pc98	pc98_cd
+pc1000	misterx	pc1000
 pc10iii	ibm5150
 pc1512	pc1512_flop	pc1512_hdd
 pc1512dd	pc1512_flop	pc1512_hdd
@@ -1660,8 +1730,13 @@ pcfx	pcfx
 pcfxga	pcfx
 pcherc	ibm5150	ibm5150_hdd
 pci48af	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+pciagp	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+pcipc	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+pcipcs7	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+pcipctx	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 pck486dx	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 pcmda	ibm5150	ibm5150_hdd
+pcompelr	gjrstar
 pcscolor	glcolor	snotec
 pcunlim	iq128
 pcv20	ibm5150	ibm5150_hdd
@@ -1711,15 +1786,17 @@ phc25j	phc25_cass
 phc28	msx1_cass	msx1_cart
 phc28l	msx1_cass	msx1_cart
 phc28s	msx1_cass	msx1_cart
-phc35j	msx2_cass	msx1_cass	msx2_cart	msx1_cart
+phc35j	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart
 phc55fd2	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 phc64	ep64_cart	ep64_cass	ep64_flop
-phc70fd	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
-phc70fd2	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+phc70fd	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
+phc70fd2	msx2_cass	msx1_cass	msx2p_cart	msx2_cart	msx1_cart	msx2p_flop	msx2_flop	msx1_flop
 phc77	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 php3239	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 pi_stry	pi_storyreader_cart
 pi_stry2	pi_storyreader_v2_cart
+pi4d20	sgi_mips
+pi4d25	sgi_mips
 picno	picno
 picno2	picno
 pico	pico
@@ -1732,6 +1809,7 @@ piopxv60	msx1_cass	msx1_cart
 pippin	pippin
 pitagjr	gjmovie
 pitagor	gln
+pixtermu	pixter_cart
 pk6128c	vector06_flop	vector06_cart
 pk88	mc1502_flop
 pkm0038s	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -1740,13 +1818,16 @@ plldium	arcadia
 plus4	plus4_cart	plus4_cass	plus4_flop
 plus4p	plus4_cart	plus4_cass	plus4_flop
 pm486pu	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-pmac6100	mac_flop	mac_hdflop	mac_hdd
+pmac6100	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdflop	mac_hdd	mac_cdrom
 pmd851	pmd85_cass
 pmd852	pmd85_cass
 pmd852a	pmd85_cass
 pmd852b	pmd85_cass
 pmd853	pmd85_cass
+pn8800	brother_pn
 pockchal	pockchalw
+pockchv2	pockchalv2
+pocketbk	psion_ssd
 pocketbk2	psion_ssd
 pofo	pofo
 poisk1	poisk1_flop
@@ -1756,8 +1837,8 @@ poly1e	poly_flop
 poly2	poly_flop
 polydev	poly_flop
 polyvcg	arcadia
-popira	ekara_japan_g	ekara_japan_p	ekara_japan_d	ekara_japan_sp
-popira2	ekara_japan_g	ekara_japan_p	ekara_japan_d	ekara_japan_sp
+popira	ekara_cart
+popira2	ekara_cart
 poppympt	arcadia
 pow3000	zx81_cass
 pp1292	vc4000
@@ -1772,9 +1853,10 @@ prav8dd	oric1_cass
 prav8m	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	apple2_cass
 prestige	gl6000sl	misterx	gl2000
 prestmpt	arcadia
-primusex	pc1000	misterx
+primusex	primusex
 princ	princ
 princnt	princ
+princnt3	princ
 pro128	pro128_cart	pro128_cass	pro128_flop
 pro128s	bbcm_flop	bbcb_flop	bbcb_flop_orig	bbc_rom	bbc_hdd	bbcmc_flop	pro128s_flop
 prof180x	prof180
@@ -1785,17 +1867,26 @@ profpc33	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 profweis	socrates
 prolite286	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 proteus	poly_flop
-prsarcde	coleco
+prsarcde	coleco	coleco_homebrew
 psa	psx
 pse	psx
 psi98	psi98
 psion1	psion1
+psion3	psion_ssd
 psion3a	psion_ssd
 psion3a2	psion_ssd
 psion3a2_de	psion_ssd
+psion3a2_it	psion_ssd
+psion3a2_ru	psion_ssd
+psion3a2_us	psion_ssd
 psion3c	psion_ssd
 psion3mx	psion_ssd
+psion3mx_fr	psion_ssd
+psion3s	psion_ssd
 psioncm	psion2
+psionhc100	psion_ssd
+psionhc110	psion_ssd
+psionhc120	psion_ssd
 psionla	psion2
 psionlam	psion2
 psionlz	psion2
@@ -1862,11 +1953,13 @@ rainbow	rainbow
 rainbow100a	rainbow
 rainbow190	rainbow
 rameses	crvision
+ramstar	ramstar
 reutapm	bbc_rom	bbc_hdd
 ringo470	zx81_cass
 rk7007	radio86_cass
 rk700716	radio86_cass
 rlndtnsc1	roland_tnsc1
+rlndtnsc2	roland_tnsc2
 robie	kaypro
 rowtrn2k	arcadia
 rs128	mtx_cass	mtx_flop	mtx_cart	mtx_hdd	mtx_rom
@@ -1881,6 +1974,7 @@ sagafoxf80	sagafox
 sage2	sage2
 samcoupe	samcoupe_cass	samcoupe_flop
 samdm286	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+santaka2	spectrum_cass
 sarcpc	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 saturn	saturn	sat_cart
 saturneu	saturn	sat_cart
@@ -1895,10 +1989,13 @@ scamp386sx	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 schess	saitek_schess
 scientus	gj4000
 scorpio	spectrum_cass
+scorpiongmx	spectrum_cass
+scorpiontb	spectrum_cass
 scsxaio	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 scv	scv
 scv_pal	scv
 sdk85	sdk85
+segaai	segaai
 segacd	segacd
 segacd2	segacd
 sf7000	sg1000	sc3000_cart	sc3000_cass	sf7000
@@ -1914,7 +2011,6 @@ simultano	saitek_egr
 simultanoa	saitek_egr
 sintez2	spectrum_cass
 sis85c471	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-sis85c496	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 sisrabb	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 sist1	bbc_cass	bbc_rom	bbcb_flop	bbcb_flop_orig	bbc_hdd
 sitcom	sitcom
@@ -1964,8 +2060,6 @@ snwrite	snspell
 so025d2	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 so025k2	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 so025r2	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-so30h	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-so4saw2	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 socrates	socrates
 socratfc	socrates
 softbox	softbox
@@ -2001,11 +2095,11 @@ spectrum	spectrum_cass
 spektr01	radio86_cass
 spektrbk	spectrum_cass
 sprachmg	sprachmg
+sprinter	spectrum_cass
 squale	squale_cart
 ssam88s	ibm5150
 ssem	ssem_quik
 ssensor4	novag_ssensor4
-sstar36k	saitek_kso
 sstarkar	singingstarkaraoke_cart
 st	st_flop	st_cart
 st_de	st_flop	st_cart
@@ -2047,6 +2141,9 @@ supergb	gameboy	gbcolor
 supergb2	gameboy	gbcolor
 superpet	pet_cass	pet_flop	pet_hdd	pet_quik	pet_rom	superpet_flop
 supracan	supracan
+suprtvpc	super_tv_pc_cart
+suprtvpcdo	super_tv_pc_cart
+suprtvpchk	super_tv_pc_cart
 sv8000	sv8000
 svi318	svi318_cass	svi318_cart
 svi318n	svi318_cass	svi318_cart
@@ -2079,16 +2176,19 @@ t1000hx	t1000	ibm5150
 t1000rl	t1000	ibm5150
 t1000sl2	t1000	ibm5150
 t1000sx	t1000	ibm5150
+t1000tl	t1000	ibm5150
 t1000tl2	t1000	ibm5150
 t1000tx	t1000	ibm5150
 t2000sx	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
+t4000	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 t4426	coco_cart	coco_flop	dragon_cart
 t9000	to7_cart	to7_cass	to_flop	to7_qd
 ta1700pc	ibm5150
 tadpc200	msx1_cass	msx1_cart
 tadpc200a	msx1_cass	msx1_cart
 tadpc200b	msx1_cass	msx1_cart
-taikodp	ekara_japan_d	ekara_japan_sp
+taikodp	ekara_cart
+tak_daig	takara_daigunder_dx_cart
 tam25p2	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 tam3340ma0	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 tandy102	trsm100
@@ -2097,6 +2197,7 @@ tandy2k	tandy2k
 tandy2khd	tandy2k
 tanodr64	dragon_cart	dragon_cass	dragon_flop	coco_cart	dragon_flex	dragon_os9
 tanodr64h	dragon_cart	dragon_cass	dragon_flop	coco_cart	dragon_flex	dragon_os9
+tbblue	spectrum_cass
 tbbympt3	arcadia
 tc2048	spectrum_cass	timex_cass
 tc4	tc4
@@ -2113,8 +2214,10 @@ telngtcs	rwtrntcs
 telstrat	oric1_cass
 tempestm	arcadia
 tenup	guab
+teradrive	ibm5150	ibm5170	ibm5170_hdd	midi_flop
 tesa6240	vic10	c64_cart	c64_cass	c64_flop_orig	c64_flop_misc
 tg16	pcecd	tg16
+thinkpad850	thinkpad8xx
 thrild3j	kpython2
 ti74	ti74_cart
 ti74a	ti74_cart
@@ -2137,6 +2240,7 @@ tking	saitek_egr
 tkinga	saitek_egr
 tkingb	saitek_egr
 tkn80	abc80_cass	abc80_flop	abc80_rom
+tmc600s2	tmc600_quik
 tmpat48av	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 tmpat48pg4	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 tntell	tntell
@@ -2186,6 +2290,7 @@ ts34t25	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 tsconf	spectrum_cass	spectrum_betadisc_flop	tsconf_betadisc_flop
 tstar432	saitek_kso
 tstar432a	saitek_kso
+tstar432b	saitek_kso
 tt030	st_flop	st_cart
 tt030_de	st_flop	st_cart
 tt030_fr	st_flop	st_cart
@@ -2203,9 +2308,11 @@ tvc4000	vc4000
 tvc64	tvc_cart	tvc_cass	tvc_flop
 tvc64p	tvc_cart	tvc_cass	tvc_flop
 tvc64pru	tvc_cart	tvc_cass	tvc_flop
+tvdear	tvdear
 tvg2000	arcadia
 tvgogo	tvgogo
 tvlinkp	svision
+tvochken	tvochken
 twinnet	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 tx0_64kw	tx0_ptp
 tx0_8kw	tx0_ptp
@@ -2229,10 +2336,10 @@ uniap2en	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	apple2_cass
 uniap2pt	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	apple2_cass
 uniap2ti	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	apple2_cass
 unichamp	unichamp
-unitron	mac_flop	mac_hdd
+unitron	mac_flop_orig	mac_flop_clcracked	mac_flop
 uniwb4407	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 ut88	ut88
-utrn1024	mac_flop	mac_hdd
+utrn1024	mac_flop_orig	mac_flop_clcracked	mac_flop	mac_hdd	mac_cdrom
 uzebox	uzebox
 v1050	v1050_flop	v1050_hdd
 v286c	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
@@ -2273,6 +2380,7 @@ victhc95a	msx2_cass	msx1_cass	msx2_cart	msx1_cart	msx2_flop	msx1_flop
 victor	interact
 victor9k	victor9k_flop
 vidbrain	vidbrain
+videoart	videoart
 videopac	videopac
 videopacf	videopac
 videopacp	videopac
@@ -2314,8 +2422,8 @@ wmbulletf	wmbullet
 wmega	megacdj
 wmegam2	megacdj
 wpc250	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-wscolor	wscolor	pockchalv2	wswan
-wswan	wswan	wscolor	pockchalv2
+wscolor	wscolor	wswan
+wswan	wswan	wscolor
 wy220001	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 x07	x07_card	x07_cass
 x1	x1_flop	x1_cass
@@ -2335,7 +2443,7 @@ xb42639a	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 xb42663	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 xb42664	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 xb42664a	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
-xegs	a800_flop	a800_cass	xegs
+xegs	a800_flop	a800_cass	a800	xegs
 xeye	segacd
 y503iiir	msx2_cass	msx1_cass	msx2_cart	msx1_cart
 y503iiire	msx2_cass	msx1_cass	msx2_cart	msx1_cart
@@ -2380,7 +2488,6 @@ zi4dvs	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 zijini	apple2_flop_clcracked	apple2_flop_orig	apple2_flop_misc	cecflop
 zippity	leapfrog_zippity_cart
 zippityuk	leapfrog_zippity_cart
-zito4dps	ibm5150	ibm5170	ibm5170_cdrom	ibm5170_hdd	midi_flop
 zorba	zorba
 zvezda	spectrum_cass
 zx80	zx80_cass

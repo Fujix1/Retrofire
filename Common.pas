@@ -12,7 +12,7 @@ const
   APPNAME = 'Retrofire';
   RESNAME = 'retrofire.data';
   ININAME = 'retrofire.ini';
-  BUILDNO = '270';
+  BUILDNO = '275';
   LATESTRESVER = 264;
 
   MAXFAVORITES2 = 128;
@@ -91,6 +91,7 @@ type
     Desc : string;
 end;
 
+
 // ROMステータス用temp
 type
   TROMTemp = record
@@ -133,6 +134,7 @@ type
     RomOf     : string;     // RomOf
 
     ID        : Word;       // 自分のindex (サブリストセットからの参照用)
+    IDString  : string;     // indexの文字列
     MasterID  : Word;       // マスタのindex
 
     Vector    : boolean;    // ベクター
@@ -272,6 +274,8 @@ var
   HideGambling  : boolean; // ギャンブルを隠す
   HideMess      : boolean; // MESSを隠す
 
+  ListTree      : boolean; // リストツリー表示
+
   UseAltExe     : boolean; // ShellExec
 
   // HTTPダウンロードデータ用
@@ -353,6 +357,8 @@ var
   // お気に入り
   Favorites     : TStringList;
   Favorites2    : TStringList;
+
+  IniSaveEnabled: boolean;
 
   // debug用
   Tick          : Cardinal;
@@ -751,6 +757,7 @@ var
 
   //
   m32List: TStringList;
+  st: String;
 
 begin
 
@@ -776,10 +783,12 @@ begin
       begin
         if (PRecordset(TLMaster[i]).DescE<>PRecordset(TLMaster[i]).Kana) then
         begin
+          st :=  PRecordset(TLMaster[i]).Kana;
+          st := AnsiReplaceStr(st, '-', '~');
 
           m32List.Add( PRecordset(TLMaster[i]).ZipName + #9 +
                        PRecordset(TLMaster[i]).DescJ + #9 +
-                       PRecordset(TLMaster[i]).Kana );
+                       st );
         end;
       end;
 
@@ -1084,7 +1093,9 @@ end;
 
 // history+mameinfo検索
 procedure FindDat(const idx: integer);
-var St,S: String;
+var
+  St,S: String;
+  rec: PRecordSet;
 begin
 
   if idx = -1 then Exit;
@@ -1092,24 +1103,26 @@ begin
   St:='';
   S:='';
 
-  if PRecordSet(TLMaster[idx]).Master then
+  rec := PRecordSet(TLMaster[idx]);
+
+  if rec.Master then
   begin
     // マスタセットのときは
-    St:=GetHistory(PRecordSet(TLMaster[idx]).ZipName);
-    St:=trim(St)+#13#10#13#10#13#10+FindMameInfo(PRecordSet(TLMaster[idx]).ZipName);
+    St:=GetHistory(rec.ZipName);
+    St:=trim(St)+#13#10#13#10#13#10+FindMameInfo(rec.ZipName);
   end
   else
   begin
 
     // クローンセットのときは
-    St:=GetHistory(PRecordSet(TLMaster[idx]).ZipName);
+    St:=GetHistory(rec.ZipName);
     if St='' then
-      St:=GetHistory(PRecordSet(TLMaster[idx]).CloneOf);
+      St:=GetHistory(rec.CloneOf);
 
-    S:=FindMameInfo(PRecordSet(TLMaster[idx]).ZipName);
+    S:=FindMameInfo(rec.ZipName);
     if S='' then
     begin
-      S:=FindMameInfo(PRecordSet(TLMaster[idx]).CloneOf);
+      S:=FindMameInfo(rec.CloneOf);
     end;
     St:=trim(St)+#13#10#13#10#13#10+S;
 
@@ -1521,6 +1534,8 @@ begin
   favorites:=TStringList.Create;
   Favorites2 := TStringList.Create;
 
+  IniSaveEnabled := False;
+
   // メカニカル隠す
   HideMechanical:=False;
 
@@ -1532,6 +1547,9 @@ begin
 
   // MESSDriverリスト
   MESSDrivers:=TStringList.Create;
+
+  // ツリーリスト表示
+  ListTree := false;
 
   // 検索履歴
   SearchHistory := TStringList.Create;
@@ -1639,7 +1657,10 @@ var
 
 begin
 
-  // FAV2 保存
+  if (not IniSaveEnabled) or (not Assigned(TLMaster)) or (TLMaster.Count = 0) then
+    Exit;
+
+  // FAV2 save
   try
     Favorites2.SaveToFile( 'favorites.ini', TEncoding.UTF8 );
   finally
@@ -1815,6 +1836,10 @@ begin
   // MESS隠す
   St:=BooltoStr(HideMess);
   sltIni.Add('hide_mess '+St);
+
+  // リストツリーモード
+  St := BooltoStr(ListTree);
+  sltIni.Add('list_tree '+St);
 
   // ジョイスティック
   if UseJoyStick then St:='1' else St:='0';
@@ -2505,7 +2530,15 @@ begin
     begin
       St:=Copy(St,pos(' ',St)+1,Length(St));
       HideMess:=StrtoBool(St);
-    end    else
+    end
+    else
+    // ListTree表示
+    if AnsiStartsStr( 'list_tree ', St ) then
+    begin
+      St:=Copy(St,pos(' ',St)+1,Length(St));
+      ListTree:=StrtoBool(St);
+    end
+    else
     // ソート履歴
     if AnsiStartsStr( 'sort_history ', St ) then
     begin
@@ -2552,16 +2585,6 @@ begin
       UsePOV:=StrtoBool(St);
     end
     else
-    // リストフォント
-    {if AnsiStartsStr( 'list_color ', St ) then
-    begin
-      St:=Copy(St,pos(' ',St)+1,Length(St));
-      ListColor:=StrtoInt(St);
-      Form1.ListView1.Color:=ListColor;
-      Form1.ListView2.Color:=ListColor;
-    end
-    else
-    }
     // リストフォント
     if AnsiStartsStr( 'list_font ', St ) then
     begin
@@ -3038,32 +3061,10 @@ function CsvSeparate(const Str: string; StrList: TStrings): Integer;
   begin
      ListOfStrings.Clear;
      ListOfStrings.Delimiter       := Delimiter;
-     ListOfStrings.StrictDelimiter := True; // Requires D2006 or newer.
+     ListOfStrings.StrictDelimiter := True;
      ListOfStrings.DelimitedText   := Str;
   end;
-//var
-//  Head, Tail: PChar;
-//  Len: Integer;
 begin
-  {StrList.Clear;
-  Head := PChar(Str);
-  while True do
-    if Head^ = '"' then begin
-      StrList.Append(AnsiExtractQuotedStr(Head, '"'));
-      if Head^ <> #0 then Inc(Head)
-    end else begin
-      Tail := AnsiStrPos(Head, ',');
-      if Tail = nil then begin
-        StrList.Append(Head);
-        Break
-      end else begin
-        Len := Tail - Head;
-        StrList.Append(Copy(Head, 1, Len));
-        Inc(Head, Len + 1)
-      end
-    end;
-  Result := StrList.Count
-  }
   StrList.Clear;
   Split(',', Str, StrList) ;
   Result := StrList.Count;
